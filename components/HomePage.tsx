@@ -3,7 +3,16 @@ import Header from "@/components/Header";
 import OpeningStatus from "@/components/OpeningStatus";
 import Snow from "@/components/Snow";
 import { Arrow, Calendar, Clock, Instagram, Mail, Pin, Snowflake } from "@/components/Icons";
-import { events, galleryImages, menuImages, press, site, specialHours } from "@/lib/site";
+import {
+  events,
+  galleryImages,
+  menuImages,
+  openingHours,
+  openingHoursNote,
+  press,
+  site,
+  specialHours,
+} from "@/lib/site";
 import { drinks, food, tx } from "@/lib/menu";
 import { getDict, localeInfo, locales, type Locale } from "@/lib/i18n";
 
@@ -116,18 +125,26 @@ function JsonLd({ lang }: { lang: Locale }) {
               })),
             }
           : {}),
-        ...(specialHours.length
-          ? {
-              openingHoursSpecification: specialHours.map((h) => ({
-                "@type": "OpeningHoursSpecification",
-                validFrom: h.date,
-                validThrough: h.date,
-                ...(h.opens
-                  ? { opens: h.opens, ...(h.closes ? { closes: h.closes } : {}) }
-                  : { opens: "00:00", closes: "00:00" }),
-              })),
-            }
-          : {}),
+        openingHoursSpecification: [
+          ...openingHours.flatMap((o) =>
+            o.slots.map(([opens, closes]) => ({
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: o.days.map((d) => `https://schema.org/${d}`),
+              opens,
+              closes,
+              validFrom: site.openingDate,
+              validThrough: site.closingDate,
+            })),
+          ),
+          ...specialHours.map((h) => ({
+            "@type": "OpeningHoursSpecification",
+            validFrom: h.date,
+            validThrough: h.date,
+            ...(h.opens
+              ? { opens: h.opens, ...(h.closes ? { closes: h.closes } : {}) }
+              : { opens: "00:00", closes: "00:00" }),
+          })),
+        ],
       },
       {
         "@type": "FAQPage",
@@ -551,6 +568,26 @@ export default function HomePage({ lang }: { lang: Locale }) {
                   <dd>{site.address.street}, {site.address.zip} {site.address.city}</dd>
                 </div>
               </dl>
+              <div className="weekly-hours">
+                <h3 className="special-hours__title">
+                  <Clock className="timetable__icon" /> {t.visit.hours}
+                </h3>
+                <dl className="timetable timetable--hours">
+                  {openingHours.map((o) => (
+                    <div key={o.days.join()} className="timetable__row">
+                      <dt>{o.label[lang]}</dt>
+                      <dd>
+                        {o.slots.map(([a, b]) => (
+                          <span key={a} className="timetable__slot">
+                            {a}&nbsp;–&nbsp;{b}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="weekly-hours__note">{openingHoursNote[lang]}</p>
+              </div>
               <p className="visit__hint">{t.visit.hint}</p>
               <div className="special-hours">
                 <h3 className="special-hours__title">
@@ -794,6 +831,14 @@ export default function HomePage({ lang }: { lang: Locale }) {
             <p className="footer__heading">{t.footer.visit}</p>
             <p>{site.address.street}<br />{site.address.zip} {site.address.city}</p>
             <p>{t.footer.season}<br />{t.footer.daily}</p>
+            <p className="footer__hours">
+              {openingHours.map((o) => (
+                <span key={o.days.join()}>
+                  {o.label[lang]}: {o.slots.map(([a, b]) => `${a}–${b}`).join(", ")}
+                  <br />
+                </span>
+              ))}
+            </p>
           </div>
           <div className="footer__col">
             <p className="footer__heading">{t.footer.contact}</p>

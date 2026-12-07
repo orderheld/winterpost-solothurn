@@ -211,6 +211,7 @@ const it: Dict = {
     season: "Stagione",
     seasonValue: "27 novembre 2026 – 3 gennaio 2027",
     location: "Luogo",
+    hours: "Orari di apertura",
     hint: "Passa, scaldati e goditela.",
     stampAlt: "Francobollo con la cattedrale di Sant’Orso a Soletta",
     addressLabel: "Indirizzo",
@@ -243,7 +244,7 @@ const it: Dict = {
     items: [
       {
         q: "Quando è aperta la Winter Post?",
-        a: "Dal 27 novembre 2026, tutti i giorni fino al 3 gennaio 2027, anche nel fine settimana, sull’Alter Postplatz a Soletta. Gli orari particolari, per esempio nei giorni festivi, si trovano sotto «Visita».",
+        a: "Dal 27 novembre 2026, tutti i giorni fino al 3 gennaio 2027, anche nel fine settimana, sull’Alter Postplatz a Soletta. Orari: lun–mer 17–21, gio e ven 12–14 e 17–21, sab 12–22, dom 12–21. Possono variare in base al meteo e ai giorni festivi; le variazioni si trovano sotto «Visita».",
       },
       {
         q: "La Winter Post è un mercatino di Natale?",
