@@ -212,6 +212,7 @@ const de = {
     season: "Saison",
     seasonValue: "27. November 2026 – 3. Januar 2027",
     location: "Standort",
+    hours: "Öffnungszeiten",
     hint: "Einfach vorbeikommen, aufwärmen und geniessen.",
     stampAlt: "Briefmarke mit der St.-Ursen-Kathedrale Solothurn",
     addressLabel: "Adresse",
@@ -244,7 +245,7 @@ const de = {
     items: [
       {
         q: "Wann hat die Winter Post geöffnet?",
-        a: "Ab 27. November 2026 täglich bis 3. Januar 2027, auch am Wochenende, auf dem Alten Postplatz in Solothurn. Besondere Öffnungszeiten, zum Beispiel an Feiertagen, findest du unter „Besuch“.",
+        a: "Ab 27. November 2026 täglich bis 3. Januar 2027, auch am Wochenende, auf dem Alten Postplatz in Solothurn. Geöffnet ist Mo–Mi 17–21 Uhr, Do & Fr 12–14 und 17–21 Uhr, Sa 12–22 Uhr und So 12–21 Uhr. Je nach Wetter und an Feiertagen können die Zeiten variieren; Abweichungen findest du unter „Besuch“.",
       },
       {
         q: "Ist die Winter Post ein Weihnachtsmarkt?",

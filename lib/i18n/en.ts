@@ -212,6 +212,7 @@ const en: Dict = {
     season: "Season",
     seasonValue: "27 November 2026 – 3 January 2027",
     location: "Location",
+    hours: "Opening hours",
     hint: "Just drop by, warm up and enjoy.",
     stampAlt: "Stamp showing St. Ursus Cathedral in Solothurn",
     addressLabel: "Address",
@@ -244,7 +245,7 @@ const en: Dict = {
     items: [
       {
         q: "When is Winter Post open?",
-        a: "From 27 November 2026, daily until 3 January 2027, weekends included, on Alter Postplatz in Solothurn. Special opening hours, for example on public holidays, are listed under “Visit”.",
+        a: "From 27 November 2026, daily until 3 January 2027, weekends included, on Alter Postplatz in Solothurn. Hours: Mon–Wed 5–9 pm, Thu & Fri 12–2 pm and 5–9 pm, Sat 12–10 pm, Sun 12–9 pm. Hours may vary with the weather and on public holidays; changes are listed under “Visit”.",
       },
       {
         q: "Is Winter Post a Christmas market?",

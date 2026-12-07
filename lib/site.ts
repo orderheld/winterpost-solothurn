@@ -23,7 +23,7 @@ export const site = {
   // Koordinaten Alter Postplatz (aus dem Google-Maps-Link), für Google/Schema.org
   geo: { lat: 47.2057849, lng: 7.5344938 },
   // Saison: Freitag, 27. November 2026 bis und mit Sonntag, 3. Januar 2027 (Europe/Zurich).
-  // Bewusst ohne tägliche Öffnungszeiten (gibt es nicht fix). Abweichungen: specialHours.
+  // Reguläre Öffnungszeiten pro Wochentag: openingHours (unten). Abweichungen: specialHours.
   openingDate: "2026-11-27",
   closingDate: "2027-01-03",
   // Countdown/Status: Eröffnung am ersten Tag erst ab 17:00 Uhr (nur am 27.11., Ferhat 26.11.),
@@ -92,6 +92,50 @@ export const events: SiteEvent[] = [
     image: "/images/events/samichlaus.jpg",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Reguläre Öffnungszeiten (Ferhat 7.12.2026). Gelten während der ganzen Saison.
+// days = Schema.org-Wochentage (für Google), label = Anzeige in 4 Sprachen,
+// slots = Zeitfenster [von, bis] im 24-h-Format.
+// ---------------------------------------------------------------------------
+export type Weekday =
+  | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
+
+export type OpeningHours = {
+  days: Weekday[];
+  label: Localized;
+  slots: [string, string][];
+};
+
+export const openingHours: OpeningHours[] = [
+  {
+    days: ["Monday", "Tuesday", "Wednesday"],
+    label: { de: "Mo – Mi", fr: "Lun – Mer", it: "Lun – Mer", en: "Mon – Wed" },
+    slots: [["17:00", "21:00"]],
+  },
+  {
+    days: ["Thursday", "Friday"],
+    label: { de: "Do & Fr", fr: "Jeu & Ven", it: "Gio & Ven", en: "Thu & Fri" },
+    slots: [["12:00", "14:00"], ["17:00", "21:00"]],
+  },
+  {
+    days: ["Saturday"],
+    label: { de: "Sa", fr: "Sam", it: "Sab", en: "Sat" },
+    slots: [["12:00", "22:00"]],
+  },
+  {
+    days: ["Sunday"],
+    label: { de: "So", fr: "Dim", it: "Dom", en: "Sun" },
+    slots: [["12:00", "21:00"]],
+  },
+];
+
+export const openingHoursNote: Localized = {
+  de: "Die Öffnungszeiten können je nach Wetter und Feiertagen variieren.",
+  fr: "Les horaires peuvent varier selon la météo et les jours fériés.",
+  it: "Gli orari possono variare in base al meteo e ai giorni festivi.",
+  en: "Opening hours may vary depending on the weather and public holidays.",
+};
 
 // ---------------------------------------------------------------------------
 // Besondere Öffnungszeiten (Feiertage usw.). Beispiel:

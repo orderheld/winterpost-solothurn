@@ -212,6 +212,7 @@ const fr: Dict = {
     season: "Saison",
     seasonValue: "27 novembre 2026 – 3 janvier 2027",
     location: "Lieu",
+    hours: "Horaires d’ouverture",
     hint: "Passe simplement, réchauffe-toi et profite.",
     stampAlt: "Timbre représentant la cathédrale Saint-Ours de Soleure",
     addressLabel: "Adresse",
@@ -244,7 +245,7 @@ const fr: Dict = {
     items: [
       {
         q: "Quand la Winter Post est-elle ouverte ?",
-        a: "Dès le 27 novembre 2026, tous les jours jusqu’au 3 janvier 2027, week-end compris, sur l’Alter Postplatz à Soleure. Les horaires particuliers, par exemple les jours fériés, figurent sous « Visite ».",
+        a: "Dès le 27 novembre 2026, tous les jours jusqu’au 3 janvier 2027, week-end compris, sur l’Alter Postplatz à Soleure. Horaires : lun–mer 17h–21h, jeu & ven 12h–14h et 17h–21h, sam 12h–22h, dim 12h–21h. Ils peuvent varier selon la météo et les jours fériés ; les changements figurent sous « Visite ».",
       },
       {
         q: "La Winter Post est-elle un marché de Noël ?",
