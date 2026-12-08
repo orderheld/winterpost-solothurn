@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { Clock } from "@/components/Icons";
 import type { Dict, Locale } from "@/lib/i18n";
 import { openingHours, site, specialHours, type Weekday } from "@/lib/site";
 
@@ -92,40 +91,4 @@ export function useHoursState() {
 /** Zeitformat: 17:00 → 17 (FR: 17h), 17:30 bleibt 17:30 (FR: 17h30). */
 export function formatTime(v: string, lang: Locale) {
   return lang === "fr" ? v.replace(":00", "h").replace(":", "h") : v.replace(":00", "");
-}
-
-export default function TodayHours({ labels, lang }: { labels: Labels; lang: Locale }) {
-  const state = useHoursState();
-  const t = (v: string) => formatTime(v, lang);
-  const range = ([a, b]: Slot) => (b ? `${t(a)}–${t(b)}` : `${labels.from} ${t(a)}`);
-  const sfx = labels.timeSuffix;
-
-  let text = labels.hours;
-  let open = false;
-  if (state?.kind === "day" && state.openUntil !== undefined) {
-    open = true;
-    text = state.openUntil ? `${labels.openNow} · ${labels.until} ${t(state.openUntil)}${sfx}` : labels.openNow;
-  } else if (state?.kind === "day") {
-    text = `${state.day === "today" ? labels.today : labels.tomorrow} ${state.slots.map(range).join(" & ")}${sfx}`;
-  } else if (state?.kind === "closed") {
-    text = `${labels.today} ${labels.closed}`;
-  }
-
-  return (
-    <a
-      href="#oeffnungszeiten"
-      className={`today-hours ${open ? "is-open" : ""}`}
-      aria-label={`${labels.hoursAria}: ${text}`}
-      title={labels.hoursAria}
-    >
-      {state && state.kind !== "none" ? (
-        <span className="today-hours__dot" aria-hidden="true" />
-      ) : (
-        <Clock className="today-hours__icon" />
-      )}
-      <span className="today-hours__text" suppressHydrationWarning>
-        {text}
-      </span>
-    </a>
-  );
 }

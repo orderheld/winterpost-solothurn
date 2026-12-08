@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-import TodayHours from "@/components/TodayHours";
 import type { Dict, Locale } from "@/lib/i18n";
 
 type Language = { code: Locale; label: string; name: string; href: string; hrefLang: string };
@@ -80,7 +79,6 @@ export default function Header({
           </ul>
         </nav>
 
-        <TodayHours labels={nav} lang={lang} />
 
         <button
           type="button"
