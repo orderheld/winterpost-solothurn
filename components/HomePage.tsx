@@ -568,7 +568,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
                   <dd>{site.address.street}, {site.address.zip} {site.address.city}</dd>
                 </div>
               </dl>
-              <div className="weekly-hours">
+              <div className="weekly-hours" id="oeffnungszeiten">
                 <h3 className="special-hours__title">
                   <Clock className="timetable__icon" /> {t.visit.hours}
                 </h3>

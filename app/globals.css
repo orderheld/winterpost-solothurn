@@ -2391,3 +2391,140 @@ body > .airmail-bar {
 .footer__hours {
   font-size: 0.92em;
 }
+
+/* ---------- Heutige Öffnungszeiten im Header ---------- */
+.today-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(251 243 226 / 0.1);
+  border: 1px solid rgb(231 184 106 / 0.55);
+  color: var(--cream);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.today-hours:hover {
+  background: rgb(251 243 226 / 0.18);
+  border-color: var(--gold);
+}
+.today-hours__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--gold);
+}
+.today-hours__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.today-hours.is-open .today-hours__dot {
+  background: #5bd28a;
+  animation: pulse 2s infinite;
+}
+.weekly-hours {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 900px) {
+  .header__inner {
+    gap: 0.6rem;
+  }
+  .today-hours {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.82rem;
+  }
+}
+.brand {
+  flex-shrink: 0;
+}
+/* Handy: Heute-Anzeige als schmale zweite Zeile unter Logo und Burger */
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 124px;
+  }
+  .header__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 0 10px;
+    row-gap: 8px;
+  }
+  .today-hours {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+  }
+  .header .nav {
+    inset: 118px 0 auto 0;
+  }
+  .hero {
+    padding-top: 150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-hours.is-open .today-hours__dot {
+    animation: none;
+  }
+}
+/* Mit Öffnungszeiten-Link und Heute-Anzeige wird die Leiste breiter:
+   Burger-Menü schon ab 1240px statt 900px. */
+@media (max-width: 1240px) {
+  .burger {
+    display: flex;
+  }
+  .header__inner {
+    gap: 0.75rem;
+  }
+  .nav {
+    position: fixed;
+    inset: 84px 0 auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2rem;
+    background: rgb(14 24 43 / 0.97);
+    backdrop-filter: blur(12px);
+    padding: 1.5rem 1.25rem 2rem;
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.7);
+  }
+  .is-open .nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav__list {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .nav__list a {
+    display: inline-block;
+    font-size: 1.4rem;
+    padding: 0.6rem 0;
+  }
+  .langs--menu {
+    align-self: flex-start;
+  }
+  .langs--menu a {
+    min-width: 3rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.95rem;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav {
+    padding-left: max(1.25rem, calc((100vw - 1180px) / 2));
+  }
+}
