@@ -39,6 +39,7 @@ const de = {
     until: "bis",
     from: "ab",
     closed: "geschlossen",
+    and: "und",
     timeSuffix: " Uhr",
     kontakt: "Kontakt",
     cta: "Ab 27. November",

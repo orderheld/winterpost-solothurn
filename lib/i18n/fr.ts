@@ -39,6 +39,7 @@ const fr: Dict = {
     until: "jusqu’à",
     from: "dès",
     closed: "fermé",
+    and: "et",
     timeSuffix: "",
     kontakt: "Contact",
     cta: "Dès le 27 novembre",

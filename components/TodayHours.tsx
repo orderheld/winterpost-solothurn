@@ -7,11 +7,17 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { openingHours, site, specialHours, type Weekday } from "@/lib/site";
 
 type Labels = Dict["nav"];
-type Slot = [string, string | null];
+export type Slot = [string, string | null];
 
-type State =
-  | { kind: "open"; until: string | null }
-  | { kind: "later"; day: "today" | "tomorrow"; slots: Slot[] }
+export type HoursState =
+  | {
+      kind: "day";
+      day: "today" | "tomorrow";
+      /** Jetzt geöffnet bis (null = offenes Ende); undefined = gerade geschlossen */
+      openUntil?: string | null;
+      /** Weitere Zeitfenster dieses Tages, die noch kommen */
+      slots: Slot[];
+    }
   | { kind: "closed" }
   | { kind: "none" };
 
@@ -52,16 +58,15 @@ function slotsFor(date: string, weekday: Weekday): Slot[] {
   return openingHours.find((o) => o.days.includes(weekday))?.slots ?? [];
 }
 
-function compute(now: Date): State {
+function compute(now: Date): HoursState {
   if (now < new Date(site.openingIso) || now >= new Date(site.closingIso)) return { kind: "none" };
   const today = zurich(now);
   const slots = slotsFor(today.date, today.weekday);
 
   const current = slots.find(([a, b]) => toMin(a) <= today.minutes && (b === null || today.minutes < toMin(b)));
-  if (current) return { kind: "open", until: current[1] };
-
   const rest = slots.filter(([a]) => toMin(a) > today.minutes);
-  if (rest.length) return { kind: "later", day: "today", slots: rest };
+  if (current) return { kind: "day", day: "today", openUntil: current[1], slots: rest };
+  if (rest.length) return { kind: "day", day: "today", slots: rest };
 
   // Heute vorbei: morgen anzeigen (12 Uhr Ortszeit morgen ist sicher der nächste Tag).
   const noonTomorrow = new Date(`${today.date}T12:00:00Z`);
@@ -69,29 +74,38 @@ function compute(now: Date): State {
   if (noonTomorrow >= new Date(site.closingIso)) return { kind: "none" };
   const tomorrow = zurich(noonTomorrow);
   const next = slotsFor(tomorrow.date, tomorrow.weekday);
-  return next.length ? { kind: "later", day: "tomorrow", slots: next } : { kind: "closed" };
+  return next.length ? { kind: "day", day: "tomorrow", slots: next } : { kind: "closed" };
 }
 
-export default function TodayHours({ labels, lang }: { labels: Labels; lang: Locale }) {
-  const [state, setState] = useState<State | null>(null);
-
+/** Aktueller Öffnungsstatus, alle 30 Sekunden neu berechnet (null bis nach dem Laden). */
+export function useHoursState() {
+  const [state, setState] = useState<HoursState | null>(null);
   useEffect(() => {
     const tick = () => setState(compute(new Date()));
     tick();
     const id = window.setInterval(tick, 30_000);
     return () => window.clearInterval(id);
   }, []);
+  return state;
+}
 
-  const t = (v: string) => (lang === "fr" ? v.replace(":00", "h").replace(":", "h") : v.replace(":00", ""));
+/** Zeitformat: 17:00 → 17 (FR: 17h), 17:30 bleibt 17:30 (FR: 17h30). */
+export function formatTime(v: string, lang: Locale) {
+  return lang === "fr" ? v.replace(":00", "h").replace(":", "h") : v.replace(":00", "");
+}
+
+export default function TodayHours({ labels, lang }: { labels: Labels; lang: Locale }) {
+  const state = useHoursState();
+  const t = (v: string) => formatTime(v, lang);
   const range = ([a, b]: Slot) => (b ? `${t(a)}–${t(b)}` : `${labels.from} ${t(a)}`);
   const sfx = labels.timeSuffix;
 
   let text = labels.hours;
   let open = false;
-  if (state?.kind === "open") {
+  if (state?.kind === "day" && state.openUntil !== undefined) {
     open = true;
-    text = state.until ? `${labels.openNow} · ${labels.until} ${t(state.until)}${sfx}` : labels.openNow;
-  } else if (state?.kind === "later") {
+    text = state.openUntil ? `${labels.openNow} · ${labels.until} ${t(state.openUntil)}${sfx}` : labels.openNow;
+  } else if (state?.kind === "day") {
     text = `${state.day === "today" ? labels.today : labels.tomorrow} ${state.slots.map(range).join(" & ")}${sfx}`;
   } else if (state?.kind === "closed") {
     text = `${labels.today} ${labels.closed}`;
