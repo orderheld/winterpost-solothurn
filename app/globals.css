@@ -2528,3 +2528,13 @@ body > .airmail-bar {
     padding-left: max(1.25rem, calc((100vw - 1180px) / 2));
   }
 }
+
+/* Hero-Stempel mit heutigen Öffnungszeiten (Link zu #oeffnungszeiten) */
+.rubber-stamp--link {
+  display: inline-block;
+  text-decoration: none;
+  max-width: 100%;
+}
+.rubber-stamp--link:hover {
+  color: #ef5a62;
+}

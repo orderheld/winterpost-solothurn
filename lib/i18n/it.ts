@@ -38,6 +38,7 @@ const it: Dict = {
     until: "fino alle",
     from: "dalle",
     closed: "chiuso",
+    and: "e",
     timeSuffix: "",
     kontakt: "Contatto",
     cta: "Dal 27 novembre",

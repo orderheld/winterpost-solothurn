@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Header from "@/components/Header";
+import HeroHours from "@/components/HeroHours";
 import OpeningStatus from "@/components/OpeningStatus";
 import Snow from "@/components/Snow";
 import { Arrow, Calendar, Clock, Instagram, Mail, Pin, Snowflake } from "@/components/Icons";
@@ -240,9 +241,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
               <p className="hero__lead">{t.hero.lead}</p>
 
               <div className="hero__stamp-row">
-                <p className="rubber-stamp">
-                  <span className="rubber-stamp__small">{t.hero.stampSmall}</span> {t.hero.stampDate}
-                </p>
+                <HeroHours labels={t.nav} lang={lang} />
                 <div className="hero__facts">
                   <p className="hero__hours">
                     <Calendar className="hero__hours-icon" />
