@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import TodayHours from "@/components/TodayHours";
 import type { Dict, Locale } from "@/lib/i18n";
 
 type Language = { code: Locale; label: string; name: string; href: string; hrefLang: string };
@@ -19,8 +20,8 @@ export default function Header({
   const links = [
     { href: "#ort", label: nav.ort },
     { href: "#angebot", label: nav.angebot },
+    { href: "#oeffnungszeiten", label: nav.hours },
     { href: "#events", label: nav.events },
-    { href: "#besuch", label: nav.besuch },
     { href: "#reservation", label: nav.reservation },
     { href: "#kontakt", label: nav.kontakt },
   ];
@@ -79,9 +80,7 @@ export default function Header({
           </ul>
         </nav>
 
-        <a href="#besuch" className="btn btn--red header__cta">
-          {nav.cta}
-        </a>
+        <TodayHours labels={nav} lang={lang} />
 
         <button
           type="button"
