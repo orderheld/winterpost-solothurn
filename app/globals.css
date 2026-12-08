@@ -2434,42 +2434,8 @@ body > .airmail-bar {
 .weekly-hours {
   scroll-margin-top: 16px;
 }
-@media (max-width: 900px) {
-  .header__inner {
-    gap: 0.6rem;
-  }
-  .today-hours {
-    padding: 0.45rem 0.75rem;
-    font-size: 0.82rem;
-  }
-}
 .brand {
   flex-shrink: 0;
-}
-/* Handy: Heute-Anzeige als schmale zweite Zeile unter Logo und Burger */
-@media (max-width: 640px) {
-  html {
-    scroll-padding-top: 124px;
-  }
-  .header__inner {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 12px 0 10px;
-    row-gap: 8px;
-  }
-  .today-hours {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: center;
-    font-size: 0.85rem;
-    padding: 0.4rem 0.75rem;
-  }
-  .header .nav {
-    inset: 118px 0 auto 0;
-  }
-  .hero {
-    padding-top: 150px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .today-hours.is-open .today-hours__dot {
@@ -2529,12 +2495,15 @@ body > .airmail-bar {
   }
 }
 
-/* Hero-Stempel mit heutigen Öffnungszeiten (Link zu #oeffnungszeiten) */
-.rubber-stamp--link {
-  display: inline-block;
-  text-decoration: none;
+/* Heutige Öffnungszeiten im Hero (an Stelle des früheren Stempels) */
+.today-hours--hero {
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.35rem);
+  padding: 0.65rem 1.25rem;
+  gap: 0.7rem;
+  white-space: normal;
   max-width: 100%;
 }
-.rubber-stamp--link:hover {
-  color: #ef5a62;
+.today-hours--hero .today-hours__dot {
+  width: 11px;
+  height: 11px;
 }
