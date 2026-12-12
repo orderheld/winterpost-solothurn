@@ -2,6 +2,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import HeroHours from "@/components/HeroHours";
 import OpeningStatus from "@/components/OpeningStatus";
+import PromoPopup from "@/components/PromoPopup";
 import Snow from "@/components/Snow";
 import { Arrow, Calendar, Clock, Instagram, Mail, Pin, Snowflake } from "@/components/Icons";
 import {
@@ -86,7 +87,7 @@ function JsonLd({ lang }: { lang: Locale }) {
         hasMap: site.mapsUrl,
         image: images,
         logo: `${site.url}/icon-512.png`,
-        servesCuisine: ["Glühwein", "Raclette", "Bratwurst", "Grill", "Schweizer Winterküche"],
+        servesCuisine: ["Heisse Maroni", "Glühwein", "Raclette", "Bratwurst", "Grill", "Schweizer Winterküche"],
         acceptsReservations: true,
         hasMenu: {
           "@type": "Menu",
@@ -103,7 +104,7 @@ function JsonLd({ lang }: { lang: Locale }) {
               name: [tx(item.name, lang), item.size].filter(Boolean).join(" "),
               ...(item.detail ? { description: tx(item.detail, lang) } : {}),
               ...(item.veg ? { suitableForDiet: "https://schema.org/VegetarianDiet" } : {}),
-              offers: { "@type": "Offer", price: item.price, priceCurrency: "CHF" },
+              ...(item.price ? { offers: { "@type": "Offer", price: item.price, priceCurrency: "CHF" } } : {}),
             })),
           })),
         },
@@ -425,12 +426,17 @@ export default function HomePage({ lang }: { lang: Locale }) {
                           {tx(item.name, lang)}
                         </span>
                         <span className="board__dots" aria-hidden="true" />
-                        <span className="board__price">
-                          <small>CHF</small> {item.price}
-                        </span>
+                        {item.price ? (
+                          <span className="board__price">
+                            <small>CHF</small> {item.price}
+                          </span>
+                        ) : (
+                          <span className="board__new">{t.menu.newLabel}</span>
+                        )}
                       </div>
                       {item.detail && (
                         <p className="board__detail">
+                          {item.price && item.isNew && <span className="board__new board__new--inline">{t.menu.newLabel}</span>}
                           {item.veg && <span className="board__veg">{t.menu.vegLabel}</span>}
                           {tx(item.detail, lang)}
                         </p>
@@ -815,6 +821,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
           </div>
         </section>
       </main>
+      <PromoPopup t={t.promo} />
 
       <footer className="footer">
         <div className="airmail-bar" aria-hidden="true" />

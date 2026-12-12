@@ -12,8 +12,9 @@ export type MenuItem = {
   name: Text;
   detail?: Text; // Beschreibung (Speisen) oder Zusatz (Getränke)
   size?: string; // z. B. "3 dl"
-  price: string; // ohne "CHF"
+  price?: string; // ohne "CHF"; fehlt der Preis, zeigt die Karte stattdessen "Neu"
   veg?: boolean;
+  isNew?: boolean; // roter "Neu"-Stempel auf der Karte
 };
 
 export type MenuGroup = { title: Localized; items: MenuItem[] };
@@ -23,6 +24,18 @@ export function tx(text: Text, locale: Locale): string {
 }
 
 export const food: MenuItem[] = [
+  {
+    // Neu seit 12.12.2026 (Ferhat): täglich ab 12 Uhr. Preis folgt, dann hier eintragen.
+    name: { de: "Heisse Maroni", fr: "Marrons chauds", it: "Caldarroste", en: "Hot roasted chestnuts" },
+    detail: {
+      de: "frisch geröstet, täglich ab 12 Uhr",
+      fr: "grillés minute, tous les jours dès 12h",
+      it: "appena tostate, tutti i giorni dalle 12",
+      en: "freshly roasted, daily from 12 noon",
+    },
+    veg: true,
+    isNew: true,
+  },
   {
     name: "Bratwurst",
     detail: {

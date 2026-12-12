@@ -211,3 +211,16 @@ export const press: PressItem[] = [
     },
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Pop-up-Hinweis beim Seitenbesuch (Texte: lib/i18n promo.*).
+// Erscheint nach kurzer Verzögerung unten rechts (Handy: unten), max. 1× pro Tag
+// und Browser. Neue Aktion = id ändern (dann sehen ihn alle wieder) und Texte anpassen.
+// Ausserhalb von from–until wird nichts angezeigt. null = kein Pop-up.
+// ---------------------------------------------------------------------------
+export const promo: { id: string; from: string; until: string; href: string } | null = {
+  id: "maroni-2026",
+  from: "2026-12-12",
+  until: "2027-01-03",
+  href: "#karte",
+};
