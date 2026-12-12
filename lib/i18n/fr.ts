@@ -4,9 +4,9 @@ const fr: Dict = {
   meta: {
     title: "Winter Post Solothurn | Vin chaud, raclette & apéro à Soleure",
     description:
-      "Vin chaud, saucisses grillées, raclette & apéro sur l’Alter Postplatz : ton rendez-vous d’hiver à Soleure pendant les fêtes. Dès le 27.11.2026, tous les jours jusqu’au 3.1.2027.",
+      "Vin chaud, marrons chauds, saucisses grillées, raclette & apéro sur l’Alter Postplatz : ton rendez-vous d’hiver à Soleure. La saison bat son plein, tous les jours jusqu’au 3 janvier 2027.",
     shareDescription:
-      "Vin chaud, saucisses grillées, raclette & magie de Noël sur l’Alter Postplatz à Soleure. Dès le 27.11.2026, tous les jours jusqu’au 3.1.2027. À bientôt !",
+      "Vin chaud, saucisses grillées, raclette & magie de Noël sur l’Alter Postplatz à Soleure. Nouveau : marrons chauds. Tous les jours jusqu’au 3.1.2027. À bientôt !",
     ogAlt: "Winter Post Solothurn : ton rendez-vous d’hiver dès le 27.11.2026, tous les jours jusqu’au 3.1.2027 sur l’Alter Postplatz",
     ogLocale: "fr_CH",
     keywords: [

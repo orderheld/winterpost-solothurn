@@ -2,9 +2,9 @@ const de = {
   meta: {
     title: "Winter Post Solothurn | Glühwein, Raclette & Apéro im Advent",
     description:
-      "Glühwein, Bratwurst, Raclette & Apéro auf dem Alten Postplatz: dein Winter-Treffpunkt in Solothurn zur Weihnachtszeit. Ab 27.11.2026 täglich bis 3.1.2027.",
+      "Glühwein, heisse Maroni, Bratwurst, Raclette & Apéro auf dem Alten Postplatz: dein Winter-Treffpunkt in Solothurn. Die Saison läuft, täglich bis 3. Januar 2027.",
     shareDescription:
-      "Glühwein, Bratwurst, Raclette & Weihnachtszauber auf dem Alten Postplatz in Solothurn. Ab 27.11.2026 täglich bis 3.1.2027. Wir sehen uns!",
+      "Glühwein, Bratwurst, Raclette & Weihnachtszauber auf dem Alten Postplatz in Solothurn. Jetzt neu mit heissen Maroni. Täglich bis 3.1.2027. Wir sehen uns!",
     ogAlt: "Winter Post Solothurn: Dein Winter-Treffpunkt ab 27.11.2026 täglich bis 3.1.2027 auf dem Alten Postplatz",
     ogLocale: "de_CH",
     keywords: [

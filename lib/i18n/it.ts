@@ -4,9 +4,9 @@ const it: Dict = {
   meta: {
     title: "Winter Post Solothurn | Vin brulé, raclette e aperitivo a Soletta",
     description:
-      "Vin brulé, salsicce alla griglia, raclette e aperitivo sull’Alter Postplatz: il tuo ritrovo invernale a Soletta nel periodo natalizio. Dal 27.11.2026, tutti i giorni fino al 3.1.2027.",
+      "Vin brulé, caldarroste, salsicce alla griglia, raclette e aperitivo sull’Alter Postplatz: il tuo ritrovo invernale a Soletta. La stagione è in corso, tutti i giorni fino al 3 gennaio 2027.",
     shareDescription:
-      "Vin brulé, salsicce alla griglia, raclette e magia di Natale sull’Alter Postplatz a Soletta. Dal 27.11.2026, tutti i giorni fino al 3.1.2027. Ci vediamo lì!",
+      "Vin brulé, salsicce alla griglia, raclette e magia di Natale sull’Alter Postplatz a Soletta. Novità: caldarroste. Tutti i giorni fino al 3.1.2027. Ci vediamo lì!",
     ogAlt: "Winter Post Solothurn: il tuo ritrovo invernale dal 27.11.2026, tutti i giorni fino al 3.1.2027, sull’Alter Postplatz",
     ogLocale: "it_CH",
     keywords: [
