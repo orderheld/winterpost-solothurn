@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return locales.map((l) => ({
     url: abs(localeInfo[l].path),
     lastModified: new Date(),
-    changeFrequency: "weekly",
+    changeFrequency: "daily",
     priority: l === "de" ? 1 : 0.8,
     alternates: { languages },
     images: [`${site.url}/og-image.jpg`, `${site.url}/images/ort/vogelperspektive.jpg`],

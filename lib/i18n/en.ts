@@ -4,9 +4,9 @@ const en: Dict = {
   meta: {
     title: "Winter Post Solothurn | Mulled wine, raclette & apéro",
     description:
-      "Mulled wine, bratwurst, raclette & apéro on Alter Postplatz: your winter meeting place in Solothurn over Christmas. From 27 Nov 2026, daily until 3 Jan 2027.",
+      "Mulled wine, roasted chestnuts, bratwurst, raclette & apéro on Alter Postplatz: your winter meeting place in Solothurn. The season is on, daily until 3 January 2027.",
     shareDescription:
-      "Mulled wine, bratwurst, raclette & Christmas magic on Alter Postplatz in Solothurn. From 27 Nov 2026, daily until 3 Jan 2027. See you there!",
+      "Mulled wine, bratwurst, raclette & Christmas magic on Alter Postplatz in Solothurn. New: hot roasted chestnuts. Daily until 3 Jan 2027. See you there!",
     ogAlt: "Winter Post Solothurn: your winter meeting place from 27 Nov 2026, daily until 3 Jan 2027, on Alter Postplatz",
     ogLocale: "en_GB",
     keywords: [
