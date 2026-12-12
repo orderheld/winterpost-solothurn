@@ -19,7 +19,18 @@ const en: Dict = {
       "bratwurst Solothurn",
       "raclette Solothurn",
       "things to do Solothurn winter",
+      "Roasted chestnuts Solothurn",
     ],
+  },
+  promo: {
+    stamp: "New",
+    kicker: "Fresh off the pan",
+    title: "Hot roasted chestnuts",
+    text: "New at Winter Post: freshly roasted chestnuts (Maroni), daily from 12 noon.",
+    extra: "Warm hands, the smell of winter.",
+    cta: "See the menu",
+    close: "Close notice",
+    label: "New: hot roasted chestnuts",
   },
   claim: "Your winter. Your meeting place.",
   tagline: "Mulled wine, good food & Christmas magic",
@@ -75,6 +86,7 @@ const en: Dict = {
     over: "Thank you for a wonderful winter season! See you next winter.",
   },
   ticker: [
+    "Hot chestnuts",
     "Mulled wine",
     "Hot chocolate",
     "Raclette sandwich",
@@ -177,6 +189,7 @@ const en: Dict = {
     deposit: "All drinks come in a reusable cup",
     depositFee: "CHF 2 deposit",
     priceFrom: "from",
+    newLabel: "New",
     note: "Working with local and regional partners wherever it makes sense. Prices in CHF, subject to change.",
   },
   events: {
@@ -263,7 +276,7 @@ const en: Dict = {
       },
       {
         q: "What is there to eat and drink?",
-        a: "Veal bratwurst and wild boar sausage off the grill, raclette sandwiches, cervelat to grill yourself and a vegetarian vegetable goulash. Plus mulled wine, hot chocolate, coffee, tea, beer, wine and long drinks.",
+        a: "New: hot roasted chestnuts, daily from 12 noon. Plus veal bratwurst and wild boar sausage off the grill, raclette sandwiches, cervelat to grill yourself and a vegetarian vegetable goulash. Plus mulled wine, hot chocolate, coffee, tea, beer, wine and long drinks.",
       },
       {
         q: "Can we book for a company apéro?",

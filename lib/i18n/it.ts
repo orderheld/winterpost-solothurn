@@ -18,7 +18,18 @@ const it: Dict = {
       "Avvento Soletta",
       "aperitivo Soletta",
       "raclette Soletta",
+      "Caldarroste Soletta",
     ],
+  },
+  promo: {
+    stamp: "Novità",
+    kicker: "Appena tostate",
+    title: "Caldarroste",
+    text: "Novità alla Winter Post: caldarroste appena tostate, tutti i giorni dalle 12.",
+    extra: "Per scaldarsi le mani e respirare l’inverno.",
+    cta: "Vai al menu",
+    close: "Chiudi l’avviso",
+    label: "Novità: caldarroste",
   },
   claim: "Il tuo inverno. Il tuo ritrovo.",
   tagline: "Vin brulé, piaceri e magia di Natale",
@@ -74,6 +85,7 @@ const it: Dict = {
     over: "Grazie per una splendida stagione invernale! Al prossimo inverno.",
   },
   ticker: [
+    "Caldarroste",
     "Vin brulé",
     "Cioccolata calda",
     "Sandwich alla raclette",
@@ -176,6 +188,7 @@ const it: Dict = {
     deposit: "Tutte le bevande nel bicchiere riutilizzabile",
     depositFee: "Deposito CHF 2",
     priceFrom: "da",
+    newLabel: "Novità",
     note: "Dove possibile con partner locali e regionali. Prezzi in CHF, con riserva di modifiche.",
   },
   events: {
@@ -262,7 +275,7 @@ const it: Dict = {
       },
       {
         q: "Cosa c’è da mangiare e da bere?",
-        a: "Salsiccia di vitello e di cinghiale alla griglia, sandwich alla raclette, cervelat da grigliare da te e un gulasch di verdure vegetariano. E poi vin brulé, cioccolata calda, caffè, tè, birra, vino e long drink.",
+        a: "Novità: caldarroste, tutti i giorni dalle 12. E poi salsiccia di vitello e di cinghiale alla griglia, sandwich alla raclette, cervelat da grigliare da te e un gulasch di verdure vegetariano. E poi vin brulé, cioccolata calda, caffè, tè, birra, vino e long drink.",
       },
       {
         q: "Possiamo prenotare per un aperitivo aziendale?",

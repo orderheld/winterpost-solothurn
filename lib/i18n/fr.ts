@@ -19,7 +19,18 @@ const fr: Dict = {
       "apéro Soleure",
       "raclette Soleure",
       "saucisse grillée Soleure",
+      "Marrons chauds Soleure",
     ],
+  },
+  promo: {
+    stamp: "Nouveau",
+    kicker: "Tout juste grillés",
+    title: "Marrons chauds",
+    text: "Nouveau à la Winter Post : des marrons grillés minute, tous les jours dès 12h.",
+    extra: "Pour se réchauffer les mains et sentir l’hiver.",
+    cta: "Voir la carte",
+    close: "Fermer l’annonce",
+    label: "Nouveau : marrons chauds",
   },
   claim: "Ton hiver. Ton rendez-vous.",
   tagline: "Vin chaud, plaisirs & magie de Noël",
@@ -75,6 +86,7 @@ const fr: Dict = {
     over: "Merci pour cette magnifique saison d’hiver ! À l’hiver prochain.",
   },
   ticker: [
+    "Marrons chauds",
     "Vin chaud",
     "Chocolat chaud",
     "Sandwich raclette",
@@ -177,6 +189,7 @@ const fr: Dict = {
     deposit: "Toutes les boissons en gobelet réutilisable",
     depositFee: "Consigne CHF 2",
     priceFrom: "dès",
+    newLabel: "Nouveau",
     note: "Avec des partenaires locaux et régionaux lorsque c’est possible. Prix en CHF, sous réserve de modifications.",
   },
   events: {
@@ -263,7 +276,7 @@ const fr: Dict = {
       },
       {
         q: "Qu’y a-t-il à manger et à boire ?",
-        a: "Saucisse de veau et saucisse de sanglier du gril, sandwich raclette, cervelas à griller soi-même et un goulash de légumes végétarien. Et aussi vin chaud, chocolat chaud, café, thé, bière, vin et long drinks.",
+        a: "Nouveau : marrons chauds, tous les jours dès 12h. Et aussi saucisse de veau et saucisse de sanglier du gril, sandwich raclette, cervelas à griller soi-même et un goulash de légumes végétarien. Et aussi vin chaud, chocolat chaud, café, thé, bière, vin et long drinks.",
       },
       {
         q: "Peut-on réserver pour un apéro d’entreprise ?",

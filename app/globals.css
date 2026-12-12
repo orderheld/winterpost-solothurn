@@ -2507,3 +2507,259 @@ body > .airmail-bar {
   width: 11px;
   height: 11px;
 }
+
+/* ---------- Speisekarte: "Neu"-Stempel ---------- */
+.board__new {
+  display: inline-block;
+  padding: 0.1rem 0.6rem 0.05rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+.board__new--inline {
+  margin-right: 0.45rem;
+  font-size: 0.72rem;
+  font-style: normal;
+}
+
+/* ---------- Pop-up-Hinweis (Luftpost-Karte) ---------- */
+.promo {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 80;
+  width: min(380px, calc(100vw - 2rem));
+  padding: 7px;
+  background: var(--stripes) var(--cream);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  animation: promo-in 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.promo--out {
+  animation: promo-out 0.28s ease-in both;
+}
+.promo__paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 1rem 1.1rem 1rem 0.9rem;
+  background: var(--cream);
+  background-image: radial-gradient(rgb(43 33 25 / 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border-radius: 7px;
+  color: var(--ink);
+}
+.promo__art {
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+}
+.promo__bag {
+  fill: #e6cf9f;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.promo__bag-band {
+  fill: var(--red);
+}
+.promo__nut path {
+  fill: #6b3a1f;
+  stroke: #3b1d0d;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.promo__shine path,
+.promo__steam path {
+  fill: none;
+  stroke-linecap: round;
+}
+.promo__shine path {
+  stroke: #d9a874;
+  stroke-width: 2.5;
+}
+.promo__steam path {
+  stroke: rgb(31 61 115 / 0.55);
+  stroke-width: 2.5;
+  animation: promo-steam 2.6s ease-in-out infinite;
+}
+.promo__steam path:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.promo__steam path:nth-child(3) {
+  animation-delay: 1s;
+}
+.promo__stamp {
+  position: absolute;
+  top: -14px;
+  left: -10px;
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  height: 58px;
+  padding: 0 0.35rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--red), 0 6px 14px -4px rgb(0 0 0 / 0.45);
+  transform: rotate(-12deg);
+}
+.promo__kicker {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--blue);
+}
+.promo__title {
+  margin-top: 0.15rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  color: var(--red);
+}
+.promo__text {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.promo__cta {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.promo__cta:hover {
+  color: var(--red);
+}
+.promo__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.promo__close:hover,
+.promo__close:focus-visible {
+  color: var(--ink);
+  background: rgb(43 33 25 / 0.08);
+}
+.promo__close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+@media (max-width: 600px) {
+  .promo {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: auto;
+    padding: 5px;
+  }
+  .promo__paper {
+    grid-template-columns: 56px 1fr;
+    gap: 0.7rem;
+    padding: 0.7rem 2.4rem 0.75rem 0.7rem;
+  }
+  .promo__art {
+    width: 56px;
+    height: 56px;
+  }
+  .promo__stamp {
+    min-width: 44px;
+    height: 44px;
+    top: -12px;
+    left: -6px;
+    font-size: 0.62rem;
+  }
+  .promo__kicker,
+  .promo__extra {
+    display: none;
+  }
+  .promo__title {
+    font-size: 1.2rem;
+  }
+  .promo__text {
+    margin-top: 0.2rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+  .promo__cta {
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+  }
+}
+
+@keyframes promo-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes promo-out {
+  to {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes promo-steam {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo,
+  .promo--out,
+  .promo__steam path {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+@media print {
+  .promo {
+    display: none;
+  }
+}

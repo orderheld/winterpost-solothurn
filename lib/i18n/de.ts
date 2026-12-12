@@ -19,7 +19,18 @@ const de = {
       "Bratwurst Solothurn",
       "Raclette Solothurn",
       "Alter Postplatz Solothurn",
+      "Maroni Solothurn",
     ],
+  },
+  promo: {
+    stamp: "Neu",
+    kicker: "Frisch aus der Pfanne",
+    title: "Heisse Maroni",
+    text: "Neu bei der Winter Post: frisch geröstete Maroni, täglich ab 12 Uhr.",
+    extra: "Für warme Hände und den ersten Winterduft.",
+    cta: "Zur Speisekarte",
+    close: "Hinweis schliessen",
+    label: "Neu: heisse Maroni",
   },
   claim: "Dein Winter. Dein Treffpunkt.",
   tagline: "Glühwein, Genuss & Weihnachtszauber",
@@ -75,6 +86,7 @@ const de = {
     over: "Danke für eine wunderbare Wintersaison! Bis zum nächsten Winter.",
   },
   ticker: [
+    "Heisse Maroni",
     "Glühwein",
     "Heisse Schokolade",
     "Raclette-Sandwich",
@@ -177,6 +189,7 @@ const de = {
     deposit: "Alle Getränke im Mehrwegbecher",
     depositFee: "Depot CHF 2",
     priceFrom: "ab",
+    newLabel: "Neu",
     note: "Wo sinnvoll mit lokalen und regionalen Partnern. Preise in CHF, Änderungen vorbehalten.",
   },
   events: {
@@ -263,7 +276,7 @@ const de = {
       },
       {
         q: "Was gibt es zu essen und zu trinken?",
-        a: "Bratwurst und Wildschweinwurst vom Grill, Raclette-Sandwich, Cervelat zum Selbergrillieren und ein vegetarisches Gemüsegulasch. Dazu Glühwein, heisse Schokolade, Kaffee, Tee, Bier, Wein und Longdrinks.",
+        a: "Neu: heisse Maroni, täglich ab 12 Uhr. Dazu Bratwurst und Wildschweinwurst vom Grill, Raclette-Sandwich, Cervelat zum Selbergrillieren und ein vegetarisches Gemüsegulasch. Dazu Glühwein, heisse Schokolade, Kaffee, Tee, Bier, Wein und Longdrinks.",
       },
       {
         q: "Können wir für einen Firmen-Apéro reservieren?",
