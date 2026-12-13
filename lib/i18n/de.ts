@@ -196,8 +196,10 @@ const de = {
     eyebrow: "Programm",
     title: "Events & Specials",
     lead: "Hier findest du, was auf dem Alten Postplatz los ist, vom Besuch des Samichlaus bis zu weiteren Specials. Neue Events kommen laufend dazu.",
-    emptyTitle: "Das Programm folgt",
-    emptyText: "Wir planen gerade die ersten Events. Schau bald wieder vorbei oder folge uns auf Instagram, dann bist du als Erstes informiert.",
+    emptyTitle: "Weitere Events folgen",
+    emptyText: "Bis 3. Januar 2027 ist die Winter Post täglich für dich da, jetzt neu mit heissen Maroni. Neue Events kündigen wir auf Instagram an.",
+    past: "vorbei",
+    pastTitle: "Rückblick",
     time: "Uhr",
   },
   reservation: {

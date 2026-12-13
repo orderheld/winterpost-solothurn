@@ -196,8 +196,10 @@ const en: Dict = {
     eyebrow: "What's on",
     title: "Events & specials",
     lead: "Here's what's happening on Alter Postplatz, from St. Nicholas's visit to more specials. New events are added all the time.",
-    emptyTitle: "The programme is coming",
-    emptyText: "We're planning the first events right now. Check back soon or follow us on Instagram to be the first to know.",
+    emptyTitle: "More events coming",
+    emptyText: "Winter Post is here for you every day until 3 January 2027, now with hot roasted chestnuts. We announce new events on Instagram.",
+    past: "past",
+    pastTitle: "Looking back",
     time: "",
   },
   reservation: {
