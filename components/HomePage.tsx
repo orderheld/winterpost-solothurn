@@ -14,6 +14,7 @@ import {
   press,
   site,
   specialHours,
+  type SiteEvent,
 } from "@/lib/site";
 import { drinks, food, tx } from "@/lib/menu";
 import { getDict, localeInfo, locales, type Locale } from "@/lib/i18n";
@@ -204,8 +205,51 @@ function JsonLd({ lang }: { lang: Locale }) {
 const posterSrc = (lang: Locale) =>
   lang === "de" ? "/images/poster.jpg" : `/images/poster-${lang}.jpg`;
 
+function EventCard({ e, lang, past }: { e: SiteEvent; lang: Locale; past?: boolean }) {
+  const t = getDict(lang);
+  return (
+    <li className={`event-card${e.image ? " event-card--poster" : ""}${past ? " event-card--past" : ""}`}>
+      {e.image && (
+        <a
+          href={e.image}
+          className="event-card__poster"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={e.title[lang]}
+        >
+          <Image src={e.image} alt={e.title[lang]} width={900} height={1597} sizes="(max-width: 760px) 60vw, 160px" />
+        </a>
+      )}
+      <p className="event-card__date">
+        <span className="event-card__day">{formatDate(e.date, lang, { day: "numeric" })}</span>
+        <span className="event-card__month">{formatDate(e.date, lang, { month: "short" })}</span>
+      </p>
+      <div className="event-card__body">
+        <p className="event-card__meta">
+          {past && <span className="event-card__past">{t.events.past}</span>}
+          {formatDate(e.date, lang, { weekday: "long" })}
+          {e.start && (
+            <>
+              {" · "}
+              {e.start}
+              {e.end && `–${e.end}`}
+              {t.events.time && ` ${t.events.time}`}
+            </>
+          )}
+        </p>
+        <h3 className="event-card__title">{e.title[lang]}</h3>
+        <p className="event-card__text">{e.text[lang]}</p>
+      </div>
+    </li>
+  );
+}
+
 export default function HomePage({ lang }: { lang: Locale }) {
   const t = getDict(lang);
+  // Kommende Events oben; vergangene darunter abgeschwächt als "Rückblick" (Datum in Zürich).
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date());
+  const upcoming = events.filter((e) => e.date >= today);
+  const past = events.filter((e) => e.date < today).reverse();
   const languages = locales.map((l) => ({
     code: l,
     label: localeInfo[l].label,
@@ -495,50 +539,10 @@ export default function HomePage({ lang }: { lang: Locale }) {
               <h2 className="section-title">{t.events.title}</h2>
               <p className="section-lead">{t.events.lead}</p>
             </header>
-            {events.length > 0 ? (
+            {upcoming.length > 0 ? (
               <ul className="events">
-                {events.map((e) => (
-                  <li
-                    key={`${e.date}-${e.title.de}`}
-                    className={e.image ? "event-card event-card--poster" : "event-card"}
-                  >
-                    {e.image && (
-                      <a
-                        href={e.image}
-                        className="event-card__poster"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={e.title[lang]}
-                      >
-                        <Image
-                          src={e.image}
-                          alt={e.title[lang]}
-                          width={900}
-                          height={1597}
-                          sizes="(max-width: 760px) 60vw, 160px"
-                        />
-                      </a>
-                    )}
-                    <p className="event-card__date">
-                      <span className="event-card__day">{formatDate(e.date, lang, { day: "numeric" })}</span>
-                      <span className="event-card__month">{formatDate(e.date, lang, { month: "short" })}</span>
-                    </p>
-                    <div className="event-card__body">
-                      <p className="event-card__meta">
-                        {formatDate(e.date, lang, { weekday: "long" })}
-                        {e.start && (
-                          <>
-                            {" · "}
-                            {e.start}
-                            {e.end && `–${e.end}`}
-                            {t.events.time && ` ${t.events.time}`}
-                          </>
-                        )}
-                      </p>
-                      <h3 className="event-card__title">{e.title[lang]}</h3>
-                      <p className="event-card__text">{e.text[lang]}</p>
-                    </div>
-                  </li>
+                {upcoming.map((e) => (
+                  <EventCard key={`${e.date}-${e.title.de}`} e={e} lang={lang} />
                 ))}
               </ul>
             ) : (
@@ -552,6 +556,16 @@ export default function HomePage({ lang }: { lang: Locale }) {
                   <Instagram className="btn__icon" /> {site.instagramHandle}
                 </a>
               </div>
+            )}
+            {past.length > 0 && (
+              <>
+                <p className="events-past-title">{t.events.pastTitle}</p>
+                <ul className="events events--past">
+                  {past.map((e) => (
+                    <EventCard key={`${e.date}-${e.title.de}`} e={e} lang={lang} past />
+                  ))}
+                </ul>
+              </>
             )}
           </div>
         </section>

@@ -2763,3 +2763,31 @@ body > .airmail-bar {
     display: none;
   }
 }
+
+/* ---------- Vergangene Events ---------- */
+.events-past-title {
+  margin: 2.2rem 0 0.8rem;
+  text-align: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.events--past .event-card {
+  opacity: 0.72;
+  filter: saturate(0.6);
+  box-shadow: none;
+}
+.event-card__past {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0 0.45rem;
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}

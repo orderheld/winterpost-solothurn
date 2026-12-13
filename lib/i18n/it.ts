@@ -195,8 +195,10 @@ const it: Dict = {
     eyebrow: "Programma",
     title: "Eventi & special",
     lead: "Qui trovi cosa succede sull’Alter Postplatz, dalla visita di San Nicolao ad altri special. Nuovi eventi si aggiungono di continuo.",
-    emptyTitle: "Il programma è in arrivo",
-    emptyText: "Stiamo preparando i primi eventi. Torna presto o seguici su Instagram per saperlo per primo.",
+    emptyTitle: "Altri eventi in arrivo",
+    emptyText: "Fino al 3 gennaio 2027 la Winter Post ti aspetta ogni giorno, ora anche con le caldarroste. Annunciamo i nuovi eventi su Instagram.",
+    past: "passato",
+    pastTitle: "Retrospettiva",
     time: "",
   },
   reservation: {
