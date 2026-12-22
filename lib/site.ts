@@ -12,6 +12,8 @@ export const site = {
   email: "kontakt@winterpost.ch",
   instagram: "https://www.instagram.com/winterpostsolothurn/",
   instagramHandle: "@winterpostsolothurn",
+  // Google-Unternehmensprofil: Link zum Bewerten (aus der Search-Console-/Profil-Arbeit, 22.12.)
+  googleReviewUrl: "https://g.page/r/CZPbcgbIgnnlECE/review",
   address: {
     street: "Alter Postplatz",
     zip: "4500",
