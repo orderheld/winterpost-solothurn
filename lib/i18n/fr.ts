@@ -344,6 +344,10 @@ const fr: Dict = {
         a: "Un vin chaud (2,5 dl) coûte CHF 5, plus CHF 2 de consigne pour le gobelet réutilisable, rendue au retour du gobelet. Tous les prix figurent sur la carte des boissons.",
       },
       {
+        q: "Peut-on payer en espèces ?",
+        a: "Oui. À la Winter Post, tu peux payer en espèces ou avec TWINT.",
+      },
+      {
         q: "Où se trouve la Winter Post ?",
         a: "Sur l’Alter Postplatz, 4500 Soleure. Le bouton « Itinéraire » t’amène directement sur Google Maps.",
       },

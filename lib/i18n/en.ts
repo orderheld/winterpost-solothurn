@@ -344,6 +344,10 @@ const en: Dict = {
         a: "A mulled wine (2.5 dl) costs CHF 5, plus a CHF 2 deposit for the reusable cup, which you get back when you return it. All prices are on the drinks menu.",
       },
       {
+        q: "Can I pay in cash?",
+        a: "Yes. At Winter Post you can pay in cash or with TWINT.",
+      },
+      {
         q: "Where is Winter Post?",
         a: "On Alter Postplatz, 4500 Solothurn. “Get directions” takes you straight to Google Maps.",
       },
