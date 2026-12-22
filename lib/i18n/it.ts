@@ -2,9 +2,9 @@ import type { Dict } from "./de";
 
 const it: Dict = {
   meta: {
-    title: "Winter Post Solothurn | Vin brulé, raclette e aperitivo a Soletta",
+    title: "Winter Post Solothurn | Bar invernale, vin brulé e aperitivo",
     description:
-      "Vin brulé, caldarroste, salsicce alla griglia, raclette e aperitivo sull’Alter Postplatz: il tuo ritrovo invernale a Soletta. La stagione è in corso, tutti i giorni fino al 3 gennaio 2027.",
+      "Bar invernale sull’Alter Postplatz: vin brulé, caldarroste, raclette e salsicce a Soletta. Aperitivo aziendale o gruppo? Richiesta via e-mail. Fino al 3.1.2027.",
     shareDescription:
       "Vin brulé, salsicce alla griglia, raclette e magia di Natale sull’Alter Postplatz a Soletta. Novità: caldarroste. Tutti i giorni fino al 3.1.2027. Ci vediamo lì!",
     ogAlt: "Winter Post Solothurn: il tuo ritrovo invernale dal 27.11.2026, tutti i giorni fino al 3.1.2027, sull’Alter Postplatz",
@@ -19,6 +19,9 @@ const it: Dict = {
       "aperitivo Soletta",
       "raclette Soletta",
       "Caldarroste Soletta",
+      "bar invernale Soletta",
+      "aperitivo aziendale Soletta",
+      "aperitivo di gruppo Soletta",
     ],
   },
   promo: {
@@ -39,7 +42,8 @@ const it: Dict = {
     ort: "Il luogo",
     angebot: "Menu",
     events: "Eventi",
-    reservation: "Prenotazione",
+    reservation: "Gruppi",
+    groupCta: "Richiesta di gruppo",
     besuch: "Visita",
     hours: "Orari",
     hoursAria: "Vedi gli orari",
@@ -62,7 +66,7 @@ const it: Dict = {
     eyebrow: "Alter Postplatz · Soletta",
     title1: "Il tuo inverno.",
     title2: "Il tuo ritrovo.",
-    lead: "Vin brulé, piaceri e magia di Natale: il tuo pop-up invernale nel cuore di Soletta. Passa a trovarci, scaldati e ritrova i tuoi amici.",
+    lead: "Vin brulé, piaceri e magia di Natale: il tuo bar invernale nel cuore di Soletta. Passa a trovarci, scaldati e ritrova i tuoi amici.",
     stampSmall: "Dal",
     stampDate: "27 novembre 2026",
     until: "Tutti i giorni fino al 3 gennaio 2027",
@@ -202,33 +206,88 @@ const it: Dict = {
     time: "",
   },
   reservation: {
-    eyebrow: "Prenotazione",
-    title: "Aperitivo e cena di Natale in gruppo",
-    lead: "Aperitivo aziendale, cena di Natale con il team o compleanno con gli amici: per i gruppi riserviamo volentieri uno spazio per te.",
+    eyebrow: "Gruppi & aziende",
+    title: "Aperitivo aziendale, serata associativa o compleanno?",
+    lead: "Vieni alla Winter Post con la tua compagnia. Per i gruppi riserviamo volentieri uno spazio sull’Alter Postplatz, nel cuore di Soletta. Scrivici, ti rispondiamo al più presto con una proposta.",
+    season: "Ancora fino al 3 gennaio 2027",
     occasions: [
       {
-        t: "Aziende & team",
-        d: "Aperitivo dopo il lavoro o cena di Natale con vin brulé e raclette.",
+        t: "Aperitivi aziendali & team",
+        d: "Aperitivo dopo il lavoro o fine anno con il team: vin brulé, birra o long drink, con sandwich alla raclette e salsiccia alla griglia."
       },
       {
-        t: "Associazioni & gruppi",
-        d: "Una serata accogliente nella lounge, nel cuore del centro storico.",
+        t: "Associazioni",
+        d: "Serata o chiusura d’anno sotto le luci e gli abeti, nel cuore del centro storico."
       },
       {
-        t: "Feste private",
-        d: "Compleanno, anniversario o semplicemente un ritrovo invernale con gli amici.",
+        t: "Compleanni",
+        d: "Festeggiare con vin brulé, cioccolata calda e atmosfera invernale."
       },
+      {
+        t: "Gruppi di amici",
+        d: "Brindare insieme e godersi una lunga serata d’inverno."
+      }
     ],
     howTitle: "È semplicissimo",
     how: [
-      "Scrivici un’e-mail con data, ora e numero di persone.",
-      "Ti rispondiamo al più presto con una proposta.",
-      "Vieni a trovarci e goditi la serata.",
+      "Tocca «Richiesta di gruppo». L’e-mail è già pronta.",
+      "Completa data, ora, numero di persone, occasione e i tuoi contatti.",
+      "Ti rispondiamo al più presto con una proposta."
     ],
-    cta: "Richiesta via e-mail",
-    note: "L’e-mail è già pronta, devi solo completare i dati.",
-    subject: "Richiesta di prenotazione Winter Post",
-    body: "Ciao Winter Post\n\nVorremmo prenotare:\n\nData:\nOra:\nNumero di persone:\nOccasione:\nNome:\n\nGrazie mille e cordiali saluti",
+    cta: "Richiesta di gruppo",
+    copyLabel: "Oppure scrivi direttamente a:",
+    copy: "Copia indirizzo",
+    copied: "Copiato",
+    note: "Nessun programma di posta? Copia l’indirizzo e scrivici dalla tua webmail.",
+    subject: "Richiesta di gruppo Winter Post",
+    body: "Ciao Winter Post\n\nVorremmo venire in gruppo:\n\nData:\nOra (circa):\nNumero di persone:\nOccasione (p. es. aperitivo aziendale, associazione, compleanno):\n\nNome:\nAzienda / associazione (facoltativo):\nContatto (e-mail o telefono):\n\nDesideri o domande:\n\nGrazie mille e cordiali saluti",
+    hours: "Vedi gli orari",
+    nudge: "Vieni con il team, l’associazione o gli amici?",
+    faqTitle: "Domande sui gruppi",
+    faq: [
+      {
+        q: "Si può prenotare per un gruppo alla Winter Post?",
+        a: "Sì. Per aperitivi aziendali, associazioni, compleanni e gruppi di amici riserviamo volentieri uno spazio. Scrivici a kontakt@winterpost.ch."
+      },
+      {
+        q: "Di quali dati avete bisogno?",
+        a: "Data, ora indicativa, numero di persone, occasione e come raggiungerti. Con «Richiesta di gruppo» l’e-mail è già pronta con questi campi."
+      },
+      {
+        q: "Quando ricevo una risposta?",
+        a: "Ti rispondiamo al più presto con una proposta."
+      },
+      {
+        q: "Posso prenotare per telefono?",
+        a: "Le richieste le riceviamo via e-mail a kontakt@winterpost.ch. Così abbiamo tutti i dati e possiamo risponderti in modo preciso."
+      },
+      {
+        q: "Cosa c’è da mangiare e da bere per i gruppi?",
+        a: "La nostra carta: salsiccia di vitello e di cinghiale alla griglia, sandwich alla raclette, cervelat, gulasch di verdure vegetariano e caldarroste. E poi vin brulé, cioccolata calda, caffè, tè, birra, vino e long drink. Tutti i prezzi sono sulla carta."
+      },
+      {
+        q: "Fino a quando è aperta la Winter Post?",
+        a: "Tutti i giorni fino al 3 gennaio 2027 sull’Alter Postplatz. Gli orari regolari e quelli delle feste sono sotto «Orari»."
+      }
+    ]
+  },
+  offseason: {
+    heroLead: "Grazie per una splendida stagione invernale sull’Alter Postplatz! La Winter Post fa una pausa fino al prossimo inverno.",
+    heroUntil: "Stagione 2026/27 conclusa",
+    eyebrow: "Prossima stagione",
+    title: "Segnala il tuo gruppo per il prossimo inverno",
+    lead: "La stagione 2026/27 è conclusa. Grazie della visita! Aziende, associazioni e gruppi possono già scriverci per la prossima stagione.",
+    how: [
+      "Tocca «Richiesta per il prossimo inverno». L’e-mail è già pronta.",
+      "Raccontaci cosa hai in mente: data indicativa, numero di persone e occasione.",
+      "Ti ricontattiamo appena ci sono novità."
+    ],
+    cta: "Richiesta per il prossimo inverno",
+    subject: "Richiesta prossima stagione Winter Post",
+    body: "Ciao Winter Post\n\nSiamo interessati alla prossima stagione:\n\nData indicativa:\nNumero di persone:\nOccasione (p. es. aperitivo aziendale, associazione, compleanno):\n\nNome:\nAzienda / associazione (facoltativo):\nContatto (e-mail o telefono):\n\nDesideri o domande:\n\nCordiali saluti",
+    hoursNote: "La stagione 2026/27 è conclusa. Grazie della visita!",
+    metaTitle: "Winter Post Solothurn | Bar invernale sull’Alter Postplatz",
+    metaDescription: "La stagione 2026/27 della Winter Post sull’Alter Postplatz a Soletta è conclusa. Grazie! Richieste per aperitivi aziendali e gruppi il prossimo inverno: kontakt@winterpost.ch."
   },
   visit: {
     eyebrow: "Visita",
@@ -278,10 +337,6 @@ const it: Dict = {
       {
         q: "Cosa c’è da mangiare e da bere?",
         a: "Novità: caldarroste, tutti i giorni dalle 12. E poi salsiccia di vitello e di cinghiale alla griglia, sandwich alla raclette, cervelat da grigliare da te e un gulasch di verdure vegetariano. E poi vin brulé, cioccolata calda, caffè, tè, birra, vino e long drink.",
-      },
-      {
-        q: "Possiamo prenotare per un aperitivo aziendale?",
-        a: "Sì. Per un aperitivo aziendale, una cena di Natale con il team o una festa privata riserviamo volentieri uno spazio. Scrivici a kontakt@winterpost.ch con data, ora e numero di persone.",
       },
       {
         q: "Dove si trova la Winter Post?",

@@ -1,8 +1,8 @@
 const de = {
   meta: {
-    title: "Winter Post Solothurn | Glühwein, Raclette & Apéro im Advent",
+    title: "Winter Post Solothurn | Winterbar mit Glühwein & Apéro",
     description:
-      "Glühwein, heisse Maroni, Bratwurst, Raclette & Apéro auf dem Alten Postplatz: dein Winter-Treffpunkt in Solothurn. Die Saison läuft, täglich bis 3. Januar 2027.",
+      "Winterbar auf dem Alten Postplatz: Glühwein, heisse Maroni, Raclette & Bratwurst in Solothurn. Firmenapéro oder Gruppe? Jetzt per E-Mail anfragen. Bis 3.1.2027.",
     shareDescription:
       "Glühwein, Bratwurst, Raclette & Weihnachtszauber auf dem Alten Postplatz in Solothurn. Jetzt neu mit heissen Maroni. Täglich bis 3.1.2027. Wir sehen uns!",
     ogAlt: "Winter Post Solothurn: Dein Winter-Treffpunkt ab 27.11.2026 täglich bis 3.1.2027 auf dem Alten Postplatz",
@@ -20,6 +20,9 @@ const de = {
       "Raclette Solothurn",
       "Alter Postplatz Solothurn",
       "Maroni Solothurn",
+      "Winterbar Solothurn",
+      "Gruppen Apéro Solothurn",
+      "Weihnachtsapéro Solothurn",
     ],
   },
   promo: {
@@ -40,7 +43,8 @@ const de = {
     ort: "Der Ort",
     angebot: "Angebot",
     events: "Events",
-    reservation: "Reservation",
+    reservation: "Gruppen",
+    groupCta: "Gruppe anfragen",
     besuch: "Besuch",
     hours: "Öffnungszeiten",
     hoursAria: "Zu den Öffnungszeiten",
@@ -63,7 +67,7 @@ const de = {
     eyebrow: "Alter Postplatz · Solothurn",
     title1: "Dein Winter.",
     title2: "Dein Treffpunkt.",
-    lead: "Glühwein, Genuss & Weihnachtszauber: Dein Winter-Pop-up im Herzen von Solothurn. Komm vorbei, wärm dich auf und triff deine Leute.",
+    lead: "Glühwein, Genuss & Weihnachtszauber: Deine Winterbar im Herzen von Solothurn. Komm vorbei, wärm dich auf und triff deine Leute.",
     stampSmall: "Ab",
     stampDate: "27. November 2026",
     until: "Täglich bis 3. Januar 2027",
@@ -203,33 +207,88 @@ const de = {
     time: "Uhr",
   },
   reservation: {
-    eyebrow: "Reservation",
-    title: "Apéro & Weihnachtsessen für Gruppen",
-    lead: "Firmen-Apéro, Weihnachtsessen mit dem Team oder Geburtstag mit Freunden: Für Gruppen reservieren wir gerne einen Bereich für dich.",
+    eyebrow: "Gruppen & Firmen",
+    title: "Firmenapéro, Vereinsabend oder Geburtstag?",
+    lead: "Komm mit deinen Leuten zur Winter Post. Für Gruppen reservieren wir gerne einen Bereich auf dem Alten Postplatz, mitten in Solothurn. Schreib uns, wir melden uns so schnell wie möglich mit einem Vorschlag.",
+    season: "Noch bis 3. Januar 2027",
     occasions: [
       {
-        t: "Firmen & Teams",
-        d: "Feierabend-Apéro oder Weihnachtsessen mit Glühwein und Raclette.",
+        t: "Firmenapéros & Teams",
+        d: "Feierabend-Apéro oder Jahresabschluss mit dem Team: Glühwein, Bier oder Longdrinks, dazu Raclette-Sandwich und Bratwurst."
       },
       {
-        t: "Vereine & Gruppen",
-        d: "Gemütlicher Abend in der Lounge, mitten in der Altstadt.",
+        t: "Vereine",
+        d: "Vereinsabend oder Jahresschluss unter Lichterketten und Tannen, mitten in der Altstadt."
       },
       {
-        t: "Private Feiern",
-        d: "Geburtstag, Jubiläum oder einfach ein Wintertreffen mit Freunden.",
+        t: "Geburtstage",
+        d: "Feiern mit Glühwein, heisser Schokolade und Winterstimmung."
       },
+      {
+        t: "Freundesgruppen",
+        d: "Einfach zusammen anstossen und einen langen Winterabend geniessen."
+      }
     ],
     howTitle: "So einfach geht's",
     how: [
-      "Schreib uns eine E-Mail mit Datum, Uhrzeit und Anzahl Personen.",
-      "Wir melden uns so schnell wie möglich mit einem Vorschlag.",
-      "Du kommst vorbei und geniesst den Abend.",
+      "Tippe auf «Gruppe anfragen». Die E-Mail ist schon vorbereitet.",
+      "Ergänze Datum, Uhrzeit, Anzahl Personen, Anlass und deine Kontaktangaben.",
+      "Wir melden uns so schnell wie möglich mit einem Vorschlag."
     ],
-    cta: "Anfrage per E-Mail",
-    note: "Die E-Mail ist schon vorbereitet, du musst nur noch die Angaben ergänzen.",
-    subject: "Reservationsanfrage Winter Post",
-    body: "Hallo Winter Post\n\nGerne möchten wir reservieren:\n\nDatum:\nUhrzeit:\nAnzahl Personen:\nAnlass:\nName:\n\nVielen Dank und herzliche Grüsse",
+    cta: "Gruppe anfragen",
+    copyLabel: "Oder schreib direkt an:",
+    copy: "Adresse kopieren",
+    copied: "Kopiert",
+    note: "Kein Mailprogramm? Kopiere die Adresse und schreib uns aus deinem Webmail.",
+    subject: "Gruppenanfrage Winter Post",
+    body: "Hallo Winter Post\n\nWir möchten gerne mit einer Gruppe vorbeikommen:\n\nDatum:\nUhrzeit (ca.):\nAnzahl Personen:\nAnlass (z. B. Firmenapéro, Verein, Geburtstag):\n\nName:\nFirma / Verein (optional):\nKontakt (E-Mail oder Telefon):\n\nWünsche oder Fragen:\n\nVielen Dank und herzliche Grüsse",
+    hours: "Öffnungszeiten ansehen",
+    nudge: "Mit dem Team, dem Verein oder Freunden kommen?",
+    faqTitle: "Fragen zu Gruppen",
+    faq: [
+      {
+        q: "Kann man bei der Winter Post für eine Gruppe reservieren?",
+        a: "Ja. Für Firmenapéros, Vereine, Geburtstage und Freundesgruppen reservieren wir gerne einen Bereich. Schreib uns dafür eine E-Mail an kontakt@winterpost.ch."
+      },
+      {
+        q: "Welche Angaben braucht ihr?",
+        a: "Datum, ungefähre Uhrzeit, Anzahl Personen, den Anlass und wie wir dich erreichen. Über «Gruppe anfragen» ist die E-Mail mit diesen Feldern schon vorbereitet."
+      },
+      {
+        q: "Wie schnell bekomme ich eine Antwort?",
+        a: "Wir melden uns so schnell wie möglich mit einem Vorschlag."
+      },
+      {
+        q: "Kann ich telefonisch reservieren?",
+        a: "Anfragen nehmen wir per E-Mail an kontakt@winterpost.ch entgegen. So haben wir alle Angaben beisammen und können dir gezielt antworten."
+      },
+      {
+        q: "Was gibt es für Gruppen zu essen und zu trinken?",
+        a: "Unsere Karte: Bratwurst und Wildschweinwurst vom Grill, Raclette-Sandwich, Cervelat, vegetarisches Gemüsegulasch und heisse Maroni. Dazu Glühwein, heisse Schokolade, Kaffee, Tee, Bier, Wein und Longdrinks. Alle Preise stehen auf der Speise- und Getränkekarte."
+      },
+      {
+        q: "Bis wann ist die Winter Post offen?",
+        a: "Täglich bis 3. Januar 2027 auf dem Alten Postplatz. Die regulären Öffnungszeiten und die Zeiten über die Feiertage findest du unter «Öffnungszeiten»."
+      }
+    ]
+  },
+  offseason: {
+    heroLead: "Danke für eine wunderbare Wintersaison auf dem Alten Postplatz! Die Winter Post macht Pause bis zum nächsten Winter.",
+    heroUntil: "Saison 2026/27 beendet",
+    eyebrow: "Nächste Saison",
+    title: "Gruppe für den nächsten Winter vormerken",
+    lead: "Die Saison 2026/27 ist vorbei. Danke für euren Besuch! Firmen, Vereine und Gruppen können uns schon jetzt für die nächste Saison schreiben.",
+    how: [
+      "Tippe auf «Für nächsten Winter anfragen». Die E-Mail ist schon vorbereitet.",
+      "Schreib uns, was ihr plant: ungefähres Datum, Anzahl Personen und Anlass.",
+      "Wir melden uns bei dir, sobald es Neuigkeiten gibt."
+    ],
+    cta: "Für nächsten Winter anfragen",
+    subject: "Anfrage nächste Saison Winter Post",
+    body: "Hallo Winter Post\n\nWir interessieren uns für die nächste Saison:\n\nUngefähres Datum:\nAnzahl Personen:\nAnlass (z. B. Firmenapéro, Verein, Geburtstag):\n\nName:\nFirma / Verein (optional):\nKontakt (E-Mail oder Telefon):\n\nWünsche oder Fragen:\n\nHerzliche Grüsse",
+    hoursNote: "Die Saison 2026/27 ist beendet. Danke für euren Besuch!",
+    metaTitle: "Winter Post Solothurn | Winterbar auf dem Alten Postplatz",
+    metaDescription: "Die Saison 2026/27 der Winter Post auf dem Alten Postplatz in Solothurn ist vorbei. Danke! Anfragen für Firmenapéros und Gruppen im nächsten Winter an kontakt@winterpost.ch."
   },
   visit: {
     eyebrow: "Besuch",
@@ -279,10 +338,6 @@ const de = {
       {
         q: "Was gibt es zu essen und zu trinken?",
         a: "Neu: heisse Maroni, täglich ab 12 Uhr. Dazu Bratwurst und Wildschweinwurst vom Grill, Raclette-Sandwich, Cervelat zum Selbergrillieren und ein vegetarisches Gemüsegulasch. Dazu Glühwein, heisse Schokolade, Kaffee, Tee, Bier, Wein und Longdrinks.",
-      },
-      {
-        q: "Können wir für einen Firmen-Apéro reservieren?",
-        a: "Ja. Für Firmen-Apéros, Weihnachtsessen mit dem Team oder private Feiern reservieren wir gerne einen Bereich. Schreib uns eine E-Mail an kontakt@winterpost.ch mit Datum, Uhrzeit und Anzahl Personen.",
       },
       {
         q: "Wo finde ich die Winter Post?",

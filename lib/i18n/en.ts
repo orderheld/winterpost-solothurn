@@ -2,9 +2,9 @@ import type { Dict } from "./de";
 
 const en: Dict = {
   meta: {
-    title: "Winter Post Solothurn | Mulled wine, raclette & apéro",
+    title: "Winter Post Solothurn | Winter bar with mulled wine & apéro",
     description:
-      "Mulled wine, roasted chestnuts, bratwurst, raclette & apéro on Alter Postplatz: your winter meeting place in Solothurn. The season is on, daily until 3 January 2027.",
+      "Winter bar on Alter Postplatz: mulled wine, roasted chestnuts, raclette & bratwurst in Solothurn. Company apéro or group? Ask us by email. Until 3 Jan 2027.",
     shareDescription:
       "Mulled wine, bratwurst, raclette & Christmas magic on Alter Postplatz in Solothurn. New: hot roasted chestnuts. Daily until 3 Jan 2027. See you there!",
     ogAlt: "Winter Post Solothurn: your winter meeting place from 27 Nov 2026, daily until 3 Jan 2027, on Alter Postplatz",
@@ -20,6 +20,9 @@ const en: Dict = {
       "raclette Solothurn",
       "things to do Solothurn winter",
       "Roasted chestnuts Solothurn",
+      "winter bar Solothurn",
+      "company apéro Solothurn",
+      "group drinks Solothurn",
     ],
   },
   promo: {
@@ -40,7 +43,8 @@ const en: Dict = {
     ort: "The place",
     angebot: "Food & drinks",
     events: "Events",
-    reservation: "Reservations",
+    reservation: "Groups",
+    groupCta: "Group request",
     besuch: "Visit",
     hours: "Hours",
     hoursAria: "See opening hours",
@@ -63,7 +67,7 @@ const en: Dict = {
     eyebrow: "Alter Postplatz · Solothurn",
     title1: "Your winter.",
     title2: "Your meeting place.",
-    lead: "Mulled wine, good food & Christmas magic: your winter pop-up in the heart of Solothurn. Drop by, warm up and meet your people.",
+    lead: "Mulled wine, good food & Christmas magic: your winter bar in the heart of Solothurn. Drop by, warm up and meet your people.",
     stampSmall: "From",
     stampDate: "27 November 2026",
     until: "Daily until 3 January 2027",
@@ -203,33 +207,88 @@ const en: Dict = {
     time: "",
   },
   reservation: {
-    eyebrow: "Booking",
-    title: "Apéros & Christmas get-togethers for groups",
-    lead: "Company apéro, team Christmas dinner or a birthday with friends: for groups, we're happy to reserve an area for you.",
+    eyebrow: "Groups & companies",
+    title: "Company apéro, club night or birthday?",
+    lead: "Bring your crowd to Winter Post. For groups, we're happy to reserve an area on Alter Postplatz, right in the heart of Solothurn. Drop us a line and we'll get back to you as soon as we can with a suggestion.",
+    season: "Until 3 January 2027",
     occasions: [
       {
-        t: "Companies & teams",
-        d: "After-work apéro or Christmas dinner with mulled wine and raclette.",
+        t: "Company apéros & teams",
+        d: "After-work apéro or end-of-year drinks with the team: mulled wine, beer or long drinks, with raclette sandwiches and bratwurst."
       },
       {
-        t: "Clubs & groups",
-        d: "A cosy evening in the lounge, right in the old town.",
+        t: "Clubs & associations",
+        d: "A club night or year-end get-together under fairy lights and fir trees, right in the old town."
       },
       {
-        t: "Private parties",
-        d: "Birthday, anniversary or simply a winter get-together with friends.",
+        t: "Birthdays",
+        d: "Celebrate with mulled wine, hot chocolate and a wintry atmosphere."
       },
+      {
+        t: "Groups of friends",
+        d: "Raise a glass together and enjoy a long winter evening."
+      }
     ],
     howTitle: "It's that easy",
     how: [
-      "Send us an email with the date, time and number of people.",
-      "We'll get back to you as soon as we can with a suggestion.",
-      "Come along and enjoy the evening.",
+      "Tap “Group request”. The email is already prepared.",
+      "Fill in the date, time, number of people, occasion and your contact details.",
+      "We'll get back to you as soon as we can with a suggestion."
     ],
-    cta: "Request by email",
-    note: "The email is already prepared, you just need to fill in the details.",
-    subject: "Reservation request Winter Post",
-    body: "Hello Winter Post\n\nWe would like to make a reservation:\n\nDate:\nTime:\nNumber of people:\nOccasion:\nName:\n\nMany thanks and kind regards",
+    cta: "Group request",
+    copyLabel: "Or write directly to:",
+    copy: "Copy address",
+    copied: "Copied",
+    note: "No email app? Copy the address and write to us from your webmail.",
+    subject: "Group request Winter Post",
+    body: "Hello Winter Post\n\nWe would like to come as a group:\n\nDate:\nTime (approx.):\nNumber of people:\nOccasion (e.g. company apéro, club, birthday):\n\nName:\nCompany / club (optional):\nContact (email or phone):\n\nWishes or questions:\n\nMany thanks and kind regards",
+    hours: "See opening hours",
+    nudge: "Coming with your team, club or friends?",
+    faqTitle: "Questions about groups",
+    faq: [
+      {
+        q: "Can we book for a group at Winter Post?",
+        a: "Yes. For company apéros, clubs, birthdays and groups of friends, we're happy to reserve an area. Just email us at kontakt@winterpost.ch."
+      },
+      {
+        q: "What details do you need?",
+        a: "The date, approximate time, number of people, the occasion and how to reach you. “Group request” opens an email with these fields already prepared."
+      },
+      {
+        q: "How quickly will I hear back?",
+        a: "We'll get back to you as soon as we can with a suggestion."
+      },
+      {
+        q: "Can I book by phone?",
+        a: "We take requests by email at kontakt@winterpost.ch. That way we have all the details together and can give you a proper answer."
+      },
+      {
+        q: "What is there to eat and drink for groups?",
+        a: "Our menu: veal bratwurst and wild boar sausage off the grill, raclette sandwiches, cervelat, a vegetarian vegetable goulash and hot roasted chestnuts. Plus mulled wine, hot chocolate, coffee, tea, beer, wine and long drinks. All prices are on the menu."
+      },
+      {
+        q: "Until when is Winter Post open?",
+        a: "Daily until 3 January 2027 on Alter Postplatz. Regular opening hours and holiday hours are listed under “Hours”."
+      }
+    ]
+  },
+  offseason: {
+    heroLead: "Thank you for a wonderful winter season on Alter Postplatz! Winter Post is taking a break until next winter.",
+    heroUntil: "2026/27 season has ended",
+    eyebrow: "Next season",
+    title: "Register your group for next winter",
+    lead: "The 2026/27 season is over. Thank you for visiting! Companies, clubs and groups can already write to us about next season.",
+    how: [
+      "Tap “Enquire for next winter”. The email is already prepared.",
+      "Tell us what you have in mind: rough date, number of people and occasion.",
+      "We'll get in touch as soon as there's news."
+    ],
+    cta: "Enquire for next winter",
+    subject: "Next season enquiry Winter Post",
+    body: "Hello Winter Post\n\nWe are interested in next season:\n\nRough date:\nNumber of people:\nOccasion (e.g. company apéro, club, birthday):\n\nName:\nCompany / club (optional):\nContact (email or phone):\n\nWishes or questions:\n\nKind regards",
+    hoursNote: "The 2026/27 season has ended. Thank you for visiting!",
+    metaTitle: "Winter Post Solothurn | Winter bar on Alter Postplatz",
+    metaDescription: "Winter Post's 2026/27 season on Alter Postplatz in Solothurn has ended. Thank you! Enquiries for company apéros and groups next winter: kontakt@winterpost.ch."
   },
   visit: {
     eyebrow: "Visit",
@@ -279,10 +338,6 @@ const en: Dict = {
       {
         q: "What is there to eat and drink?",
         a: "New: hot roasted chestnuts, daily from 12 noon. Plus veal bratwurst and wild boar sausage off the grill, raclette sandwiches, cervelat to grill yourself and a vegetarian vegetable goulash. Plus mulled wine, hot chocolate, coffee, tea, beer, wine and long drinks.",
-      },
-      {
-        q: "Can we book for a company apéro?",
-        a: "Yes. For a company apéro, a team Christmas dinner or a private party, we're happy to reserve an area. Email us at kontakt@winterpost.ch with the date, time and number of people.",
       },
       {
         q: "Where is Winter Post?",
