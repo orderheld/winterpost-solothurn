@@ -158,6 +158,22 @@ export const specialHours: SpecialHours[] = [
     hours: { de: "Eröffnung ab 17 Uhr", fr: "Ouverture dès 17h", it: "Apertura dalle 17", en: "Opening from 5 pm" },
     opens: "17:00",
   },
+  // Feiertage (Ferhat 22.12., Grafik "Öffnungszeiten über die Feiertage"); Schlusszeit nicht angegeben
+  {
+    date: "2026-12-24",
+    hours: { de: "Heiligabend: ab 12 Uhr", fr: "Veille de Noël : dès 12h", it: "Vigilia di Natale: dalle 12", en: "Christmas Eve: from 12 noon" },
+    opens: "12:00",
+  },
+  {
+    date: "2026-12-25",
+    hours: { de: "Weihnachten: ab 13 Uhr", fr: "Noël : dès 13h", it: "Natale: dalle 13", en: "Christmas Day: from 1 pm" },
+    opens: "13:00",
+  },
+  {
+    date: "2026-12-26",
+    hours: { de: "Stephanstag: ab 13 Uhr", fr: "Saint-Étienne : dès 13h", it: "Santo Stefano: dalle 13", en: "St Stephen's Day: from 1 pm" },
+    opens: "13:00",
+  },
 ];
 
 // ---------------------------------------------------------------------------

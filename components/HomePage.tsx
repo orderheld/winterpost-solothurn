@@ -250,6 +250,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date());
   const upcoming = events.filter((e) => e.date >= today);
   const past = events.filter((e) => e.date < today).reverse();
+  const upcomingHours = specialHours.filter((h) => h.date >= today);
   const languages = locales.map((l) => ({
     code: l,
     label: localeInfo[l].label,
@@ -612,9 +613,9 @@ export default function HomePage({ lang }: { lang: Locale }) {
                 <h3 className="special-hours__title">
                   <Calendar className="timetable__icon" /> {t.visit.special.title}
                 </h3>
-                {specialHours.length > 0 ? (
+                {upcomingHours.length > 0 ? (
                   <dl className="timetable timetable--special">
-                    {specialHours.map((h) => (
+                    {upcomingHours.map((h) => (
                       <div key={h.date} className="timetable__row">
                         <dt>{formatDate(h.date, lang, { weekday: "long", day: "numeric", month: "long" })}</dt>
                         <dd>{h.hours[lang]}</dd>
