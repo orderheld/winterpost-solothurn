@@ -1,8 +1,8 @@
 const de = {
   meta: {
-    title: "Winter Post Solothurn | Winterbar mit Glühwein & Apéro",
+    title: "Winter Post Solothurn | Glühwein & Winterbar am Postplatz",
     description:
-      "Winterbar auf dem Alten Postplatz: Glühwein, heisse Maroni, Raclette & Bratwurst in Solothurn. Firmenapéro oder Gruppe? Jetzt per E-Mail anfragen. Bis 3.1.2027.",
+      "Glühwein, heisse Maroni, Raclette & Bratwurst im kleinen Weihnachtsdorf auf dem Alten Postplatz Solothurn. Gruppen & Firmenapéros per E-Mail. Täglich bis 3.1.2027.",
     shareDescription:
       "Glühwein, Bratwurst, Raclette & Weihnachtszauber auf dem Alten Postplatz in Solothurn. Jetzt neu mit heissen Maroni. Täglich bis 3.1.2027. Wir sehen uns!",
     ogAlt: "Winter Post Solothurn: Dein Winter-Treffpunkt ab 27.11.2026 täglich bis 3.1.2027 auf dem Alten Postplatz",
@@ -329,7 +329,7 @@ const de = {
     items: [
       {
         q: "Wann hat die Winter Post geöffnet?",
-        a: "Ab 27. November 2026 täglich bis 3. Januar 2027, auch am Wochenende, auf dem Alten Postplatz in Solothurn. Geöffnet ist Mo–Mi 17–21 Uhr, Do & Fr 12–14 und 17–21 Uhr, Sa 12–22 Uhr und So 12–21 Uhr. Je nach Wetter und an Feiertagen können die Zeiten variieren; Abweichungen findest du unter „Besuch“.",
+        a: "Ab 27. November 2026 täglich bis 3. Januar 2027, auch am Wochenende, auf dem Alten Postplatz in Solothurn. Geöffnet ist Mo–Mi 17–21 Uhr, Do & Fr 12–14 und 17–21 Uhr, Sa 12–22 Uhr und So 12–21 Uhr. Je nach Wetter und an Feiertagen können die Zeiten variieren; Abweichungen findest du unter „Besuch“. Ob heute offen ist, siehst du ganz oben auf der Seite.",
       },
       {
         q: "Ist die Winter Post ein Weihnachtsmarkt?",
@@ -338,6 +338,10 @@ const de = {
       {
         q: "Was gibt es zu essen und zu trinken?",
         a: "Neu: heisse Maroni, täglich ab 12 Uhr. Dazu Bratwurst und Wildschweinwurst vom Grill, Raclette-Sandwich, Cervelat zum Selbergrillieren und ein vegetarisches Gemüsegulasch. Dazu Glühwein, heisse Schokolade, Kaffee, Tee, Bier, Wein und Longdrinks.",
+      },
+      {
+        q: "Was kostet ein Glühwein?",
+        a: "Ein Glühwein (2,5 dl) kostet CHF 5. Dazu kommt CHF 2 Depot für den Mehrwegbecher, das du bei der Rückgabe zurückbekommst. Alle Preise findest du auf der Getränkekarte.",
       },
       {
         q: "Wo finde ich die Winter Post?",
@@ -365,6 +369,7 @@ const de = {
     title: "Schreib uns ein paar Zeilen",
     lead: "Fragen, Ideen oder einfach liebe Grüsse? Wir freuen uns auf deine Nachricht.",
     email: "E-Mail",
+    review: "Bewerte uns auf Google",
     airmail: "Par Avion · Luftpost",
     lines: ["An die Winter Post", "Alter Postplatz", "4500 Solothurn"],
   },

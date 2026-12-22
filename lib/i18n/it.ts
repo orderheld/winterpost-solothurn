@@ -2,9 +2,9 @@ import type { Dict } from "./de";
 
 const it: Dict = {
   meta: {
-    title: "Winter Post Solothurn | Bar invernale, vin brulé e aperitivo",
+    title: "Winter Post Solothurn | Vin brulé e Natale a Soletta",
     description:
-      "Bar invernale sull’Alter Postplatz: vin brulé, caldarroste, raclette e salsicce a Soletta. Aperitivo aziendale o gruppo? Richiesta via e-mail. Fino al 3.1.2027.",
+      "Vin brulé, caldarroste, raclette e salsicce in un piccolo villaggio di Natale sull’Alter Postplatz a Soletta. Gruppi e aperitivi aziendali via e-mail. Fino al 3.1.2027.",
     shareDescription:
       "Vin brulé, salsicce alla griglia, raclette e magia di Natale sull’Alter Postplatz a Soletta. Novità: caldarroste. Tutti i giorni fino al 3.1.2027. Ci vediamo lì!",
     ogAlt: "Winter Post Solothurn: il tuo ritrovo invernale dal 27.11.2026, tutti i giorni fino al 3.1.2027, sull’Alter Postplatz",
@@ -328,7 +328,7 @@ const it: Dict = {
     items: [
       {
         q: "Quando è aperta la Winter Post?",
-        a: "Dal 27 novembre 2026, tutti i giorni fino al 3 gennaio 2027, anche nel fine settimana, sull’Alter Postplatz a Soletta. Orari: lun–mer 17–21, gio e ven 12–14 e 17–21, sab 12–22, dom 12–21. Possono variare in base al meteo e ai giorni festivi; le variazioni si trovano sotto «Visita».",
+        a: "Dal 27 novembre 2026, tutti i giorni fino al 3 gennaio 2027, anche nel fine settimana, sull’Alter Postplatz a Soletta. Orari: lun–mer 17–21, gio e ven 12–14 e 17–21, sab 12–22, dom 12–21. Possono variare in base al meteo e ai giorni festivi; le variazioni si trovano sotto «Visita». Gli orari di oggi sono indicati in cima alla pagina.",
       },
       {
         q: "La Winter Post è un mercatino di Natale?",
@@ -337,6 +337,10 @@ const it: Dict = {
       {
         q: "Cosa c’è da mangiare e da bere?",
         a: "Novità: caldarroste, tutti i giorni dalle 12. E poi salsiccia di vitello e di cinghiale alla griglia, sandwich alla raclette, cervelat da grigliare da te e un gulasch di verdure vegetariano. E poi vin brulé, cioccolata calda, caffè, tè, birra, vino e long drink.",
+      },
+      {
+        q: "Quanto costa un vin brulé?",
+        a: "Un vin brulé (2,5 dl) costa CHF 5, più CHF 2 di deposito per il bicchiere riutilizzabile, restituito alla riconsegna. Tutti i prezzi sono sulla carta delle bevande.",
       },
       {
         q: "Dove si trova la Winter Post?",
@@ -364,6 +368,7 @@ const it: Dict = {
     title: "Scrivici due righe",
     lead: "Domande, idee o semplicemente un saluto? Siamo felici di ricevere il tuo messaggio.",
     email: "E-mail",
+    review: "Lasciaci una recensione su Google",
     airmail: "Par Avion · Luftpost",
     lines: ["Alla Winter Post", "Alter Postplatz", "4500 Soletta"],
   },

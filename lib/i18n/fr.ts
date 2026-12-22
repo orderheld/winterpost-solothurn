@@ -2,9 +2,9 @@ import type { Dict } from "./de";
 
 const fr: Dict = {
   meta: {
-    title: "Winter Post Solothurn | Bar d’hiver, vin chaud & apéro à Soleure",
+    title: "Winter Post Solothurn | Vin chaud & Noël à Soleure",
     description:
-      "Bar d’hiver sur l’Alter Postplatz : vin chaud, marrons chauds, raclette & saucisses à Soleure. Apéro d’entreprise ou groupe ? Demande par e-mail. Jusqu’au 3.1.2027.",
+      "Vin chaud, marrons chauds, raclette & saucisses dans un petit village de Noël sur l’Alter Postplatz à Soleure. Groupes & apéros d’entreprise par e-mail. Jusqu’au 3.1.2027.",
     shareDescription:
       "Vin chaud, saucisses grillées, raclette & magie de Noël sur l’Alter Postplatz à Soleure. Nouveau : marrons chauds. Tous les jours jusqu’au 3.1.2027. À bientôt !",
     ogAlt: "Winter Post Solothurn : ton rendez-vous d’hiver dès le 27.11.2026, tous les jours jusqu’au 3.1.2027 sur l’Alter Postplatz",
@@ -329,7 +329,7 @@ const fr: Dict = {
     items: [
       {
         q: "Quand la Winter Post est-elle ouverte ?",
-        a: "Dès le 27 novembre 2026, tous les jours jusqu’au 3 janvier 2027, week-end compris, sur l’Alter Postplatz à Soleure. Horaires : lun–mer 17h–21h, jeu & ven 12h–14h et 17h–21h, sam 12h–22h, dim 12h–21h. Ils peuvent varier selon la météo et les jours fériés ; les changements figurent sous « Visite ».",
+        a: "Dès le 27 novembre 2026, tous les jours jusqu’au 3 janvier 2027, week-end compris, sur l’Alter Postplatz à Soleure. Horaires : lun–mer 17h–21h, jeu & ven 12h–14h et 17h–21h, sam 12h–22h, dim 12h–21h. Ils peuvent varier selon la météo et les jours fériés ; les changements figurent sous « Visite ». Les horaires du jour s’affichent tout en haut de la page.",
       },
       {
         q: "La Winter Post est-elle un marché de Noël ?",
@@ -338,6 +338,10 @@ const fr: Dict = {
       {
         q: "Qu’y a-t-il à manger et à boire ?",
         a: "Nouveau : marrons chauds, tous les jours dès 12h. Et aussi saucisse de veau et saucisse de sanglier du gril, sandwich raclette, cervelas à griller soi-même et un goulash de légumes végétarien. Et aussi vin chaud, chocolat chaud, café, thé, bière, vin et long drinks.",
+      },
+      {
+        q: "Combien coûte un vin chaud ?",
+        a: "Un vin chaud (2,5 dl) coûte CHF 5, plus CHF 2 de consigne pour le gobelet réutilisable, rendue au retour du gobelet. Tous les prix figurent sur la carte des boissons.",
       },
       {
         q: "Où se trouve la Winter Post ?",
@@ -365,6 +369,7 @@ const fr: Dict = {
     title: "Écris-nous quelques lignes",
     lead: "Des questions, des idées ou simplement un petit bonjour ? Nous nous réjouissons de ton message.",
     email: "E-mail",
+    review: "Laisse-nous un avis Google",
     airmail: "Par Avion · Luftpost",
     lines: ["À la Winter Post", "Alter Postplatz", "4500 Soleure"],
   },

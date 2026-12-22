@@ -2,9 +2,9 @@ import type { Dict } from "./de";
 
 const en: Dict = {
   meta: {
-    title: "Winter Post Solothurn | Winter bar with mulled wine & apéro",
+    title: "Winter Post Solothurn | Mulled wine & winter bar, Postplatz",
     description:
-      "Winter bar on Alter Postplatz: mulled wine, roasted chestnuts, raclette & bratwurst in Solothurn. Company apéro or group? Ask us by email. Until 3 Jan 2027.",
+      "Mulled wine, roasted chestnuts, raclette & bratwurst in a small Christmas village on Alter Postplatz, Solothurn. Groups & company apéros by email. Daily until 3 Jan 2027.",
     shareDescription:
       "Mulled wine, bratwurst, raclette & Christmas magic on Alter Postplatz in Solothurn. New: hot roasted chestnuts. Daily until 3 Jan 2027. See you there!",
     ogAlt: "Winter Post Solothurn: your winter meeting place from 27 Nov 2026, daily until 3 Jan 2027, on Alter Postplatz",
@@ -329,7 +329,7 @@ const en: Dict = {
     items: [
       {
         q: "When is Winter Post open?",
-        a: "From 27 November 2026, daily until 3 January 2027, weekends included, on Alter Postplatz in Solothurn. Hours: Mon–Wed 5–9 pm, Thu & Fri 12–2 pm and 5–9 pm, Sat 12–10 pm, Sun 12–9 pm. Hours may vary with the weather and on public holidays; changes are listed under “Visit”.",
+        a: "From 27 November 2026, daily until 3 January 2027, weekends included, on Alter Postplatz in Solothurn. Hours: Mon–Wed 5–9 pm, Thu & Fri 12–2 pm and 5–9 pm, Sat 12–10 pm, Sun 12–9 pm. Hours may vary with the weather and on public holidays; changes are listed under “Visit”. Today's hours are shown at the top of the page.",
       },
       {
         q: "Is Winter Post a Christmas market?",
@@ -338,6 +338,10 @@ const en: Dict = {
       {
         q: "What is there to eat and drink?",
         a: "New: hot roasted chestnuts, daily from 12 noon. Plus veal bratwurst and wild boar sausage off the grill, raclette sandwiches, cervelat to grill yourself and a vegetarian vegetable goulash. Plus mulled wine, hot chocolate, coffee, tea, beer, wine and long drinks.",
+      },
+      {
+        q: "How much is a mulled wine?",
+        a: "A mulled wine (2.5 dl) costs CHF 5, plus a CHF 2 deposit for the reusable cup, which you get back when you return it. All prices are on the drinks menu.",
       },
       {
         q: "Where is Winter Post?",
@@ -365,6 +369,7 @@ const en: Dict = {
     title: "Drop us a line",
     lead: "Questions, ideas or just a friendly hello? We look forward to hearing from you.",
     email: "Email",
+    review: "Leave us a Google review",
     airmail: "Par Avion · Air Mail",
     lines: ["To Winter Post", "Alter Postplatz", "4500 Solothurn"],
   },

@@ -6,7 +6,7 @@ import HeroHours from "@/components/HeroHours";
 import OpeningStatus from "@/components/OpeningStatus";
 import PromoPopup from "@/components/PromoPopup";
 import Snow from "@/components/Snow";
-import { Arrow, Calendar, Clock, Instagram, Mail, Pin, Snowflake } from "@/components/Icons";
+import { Arrow, Calendar, Clock, Instagram, Mail, Pin, Snowflake, Star } from "@/components/Icons";
 import {
   events,
   galleryImages,
@@ -860,6 +860,13 @@ export default function HomePage({ lang }: { lang: Locale }) {
                       <span>
                         <span className="contact-link__label">Instagram</span>
                         <span className="contact-link__value">{site.instagramHandle}</span>
+                      </span>
+                    </a>
+                    <a className="contact-link" href={site.googleReviewUrl} target="_blank" rel="noopener noreferrer">
+                      <span className="contact-link__icon"><Star /></span>
+                      <span>
+                        <span className="contact-link__label">Google</span>
+                        <span className="contact-link__value">{t.contact.review}</span>
                       </span>
                     </a>
                   </div>
