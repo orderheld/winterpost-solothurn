@@ -11,10 +11,13 @@ export default function Header({
   nav,
   lang,
   languages,
+  cta,
 }: {
   nav: Dict["nav"];
   lang: Locale;
   languages: Language[];
+  /** „Gruppe anfragen“ (Desktop/Tablet; auf dem Handy übernimmt der feste Knopf unten) */
+  cta: string;
 }) {
   const links = [
     { href: "#ort", label: nav.ort },
@@ -79,6 +82,9 @@ export default function Header({
           </ul>
         </nav>
 
+        <a href="#reservation" className="btn btn--red header__group" onClick={() => setOpen(false)}>
+          {cta}
+        </a>
 
         <button
           type="button"

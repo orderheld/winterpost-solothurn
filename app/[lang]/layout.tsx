@@ -3,6 +3,7 @@ import { Lora, Zilla_Slab, Yellowtail } from "next/font/google";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
 import { getDict, isLocale, localeInfo, locales } from "@/lib/i18n";
+import { isSeasonOver } from "@/lib/season";
 import "../globals.css";
 
 const serif = Lora({
@@ -26,6 +27,8 @@ const script = Yellowtail({
 });
 
 export const dynamicParams = false;
+// Stündlich neu erzeugen, u. a. für die automatische Umstellung auf „Saison beendet“.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -37,6 +40,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getDict(lang);
+  const over = isSeasonOver();
+  const title = over ? t.offseason.metaTitle : t.meta.title;
+  const description = over ? t.offseason.metaDescription : t.meta.description;
+  const shareDescription = over ? t.offseason.metaDescription : t.meta.shareDescription;
   const path = localeInfo[lang].path;
   const languages: Record<string, string> = Object.fromEntries(
     locales.map((l) => [localeInfo[l].htmlLang, localeInfo[l].path]),
@@ -45,8 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     metadataBase: new URL(site.url),
-    title: t.meta.title,
-    description: t.meta.description,
+    title,
+    description,
     applicationName: site.name,
     keywords: t.meta.keywords,
     alternates: { canonical: path, languages },
@@ -62,14 +69,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternateLocale: locales.filter((l) => l !== lang).map((l) => getDict(l).meta.ogLocale),
       url: path,
       siteName: site.name,
-      title: t.meta.title,
-      description: t.meta.shareDescription,
+      title,
+      description: shareDescription,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: t.meta.ogAlt, type: "image/jpeg" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: t.meta.title,
-      description: t.meta.shareDescription,
+      title,
+      description: shareDescription,
       images: [{ url: "/og-image.jpg", alt: t.meta.ogAlt }],
     },
     appleWebApp: { title: site.shortName, statusBarStyle: "black-translucent" },

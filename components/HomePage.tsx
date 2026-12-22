@@ -1,4 +1,6 @@
 import Image from "next/image";
+import CopyEmail from "@/components/CopyEmail";
+import GroupBar from "@/components/GroupBar";
 import Header from "@/components/Header";
 import HeroHours from "@/components/HeroHours";
 import OpeningStatus from "@/components/OpeningStatus";
@@ -18,6 +20,7 @@ import {
 } from "@/lib/site";
 import { drinks, food, tx } from "@/lib/menu";
 import { getDict, localeInfo, locales, type Locale } from "@/lib/i18n";
+import { isSeasonOver } from "@/lib/season";
 
 function pageUrl(lang: Locale) {
   const path = localeInfo[lang].path;
@@ -31,13 +34,16 @@ function formatDate(date: string, lang: Locale, opts: Intl.DateTimeFormatOptions
   );
 }
 
-function reservationMailto(lang: Locale) {
-  const r = getDict(lang).reservation;
+/** Fertige E-Mail für Gruppenanfragen (nach Saisonende: Anfrage für die nächste Saison). */
+function reservationMailto(lang: Locale, over = false) {
+  const t = getDict(lang);
+  const r = over ? t.offseason : t.reservation;
   return `mailto:${site.email}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
 }
 
-function JsonLd({ lang }: { lang: Locale }) {
+function JsonLd({ lang, over }: { lang: Locale; over: boolean }) {
   const t = getDict(lang);
+  const faqItems = over ? t.faq.items.slice(1) : [...t.reservation.faq, ...t.faq.items];
   const url = pageUrl(lang);
   const place = {
     "@type": "Place",
@@ -71,13 +77,13 @@ function JsonLd({ lang }: { lang: Locale }) {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: t.meta.title,
-        description: t.meta.description,
+        name: over ? t.offseason.metaTitle : t.meta.title,
+        description: over ? t.offseason.metaDescription : t.meta.description,
         inLanguage: localeInfo[lang].htmlLang,
         isPartOf: { "@id": `${site.url}/#website` },
       },
       {
-        "@type": "FoodEstablishment",
+        "@type": "BarOrPub",
         "@id": `${site.url}/#betrieb`,
         name: site.name,
         alternateName: ["Winterpost Solothurn", "Winter Post", "Winterpost"],
@@ -153,7 +159,7 @@ function JsonLd({ lang }: { lang: Locale }) {
         "@type": "FAQPage",
         "@id": `${url}#faq`,
         inLanguage: localeInfo[lang].htmlLang,
-        mainEntity: t.faq.items.map((f) => ({
+        mainEntity: faqItems.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -246,6 +252,9 @@ function EventCard({ e, lang, past }: { e: SiteEvent; lang: Locale; past?: boole
 
 export default function HomePage({ lang }: { lang: Locale }) {
   const t = getDict(lang);
+  const over = isSeasonOver();
+  const groups = over ? { ...t.reservation, ...t.offseason } : t.reservation;
+  const mailto = reservationMailto(lang, over);
   // Kommende Events oben; vergangene darunter abgeschwächt als "Rückblick" (Datum in Zürich).
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date());
   const upcoming = events.filter((e) => e.date >= today);
@@ -261,12 +270,12 @@ export default function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <JsonLd lang={lang} />
+      <JsonLd lang={lang} over={over} />
       <a href="#inhalt" className="skip-link">
         {t.skip}
       </a>
       <div className="airmail-bar" aria-hidden="true" />
-      <Header nav={t.nav} lang={lang} languages={languages} />
+      <Header nav={t.nav} lang={lang} languages={languages} cta={over ? t.offseason.cta : t.nav.groupCta} />
 
       <main id="inhalt">
         {/* ---------- HERO ---------- */}
@@ -284,14 +293,14 @@ export default function HomePage({ lang }: { lang: Locale }) {
                 <span>{t.hero.title1}</span>
                 <span>{t.hero.title2}</span>
               </h1>
-              <p className="hero__lead">{t.hero.lead}</p>
+              <p className="hero__lead">{over ? t.offseason.heroLead : t.hero.lead}</p>
 
               <div className="hero__stamp-row">
-                <HeroHours labels={t.nav} lang={lang} />
+                {!over && <HeroHours labels={t.nav} lang={lang} />}
                 <div className="hero__facts">
                   <p className="hero__hours">
                     <Calendar className="hero__hours-icon" />
-                    {t.hero.until}
+                    {over ? t.offseason.heroUntil : t.hero.until}
                   </p>
                 </div>
               </div>
@@ -529,7 +538,70 @@ export default function HomePage({ lang }: { lang: Locale }) {
               <Snowflake className="menu-note__icon" />
               {t.menu.note}
             </p>
+            <p className="group-nudge">
+              <span>{t.reservation.nudge}</span>
+              <a href="#reservation" className="btn btn--red">
+                <Mail className="btn__icon" /> {over ? t.offseason.cta : t.reservation.cta}
+              </a>
+            </p>
           </div>
+        </section>
+
+        {/* ---------- GRUPPEN & RESERVATION ---------- */}
+        <section className="section paper" id="reservation">
+          <div className="container reservation">
+            <div className="reservation__intro">
+              <p className="eyebrow">{groups.eyebrow}</p>
+              <h2 className="section-title">{groups.title}</h2>
+              <p className="section-lead">{groups.lead}</p>
+              {!over && (
+                <p className="reservation__season">
+                  <Calendar className="reservation__season-icon" /> {t.reservation.season}
+                  <a href="#oeffnungszeiten">{t.reservation.hours}</a>
+                </p>
+              )}
+              <ul className="reservation__occasions">
+                {t.reservation.occasions.map((o) => (
+                  <li key={o.t} className="care__card">
+                    <h3>{o.t}</h3>
+                    <p>{o.d}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="reservation__card">
+              <p className="reservation__airmail">{t.contact.airmail}</p>
+              <h3 className="reservation__how">{groups.howTitle}</h3>
+              <ol className="reservation__steps">
+                {groups.how.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <a href={mailto} className="btn btn--red btn--block">
+                <Mail className="btn__icon" /> {groups.cta}
+              </a>
+              <CopyEmail
+                email={site.email}
+                label={t.reservation.copyLabel}
+                copy={t.reservation.copy}
+                copied={t.reservation.copied}
+              />
+              <p className="reservation__note">{t.reservation.note}</p>
+            </div>
+          </div>
+          {!over && (
+            <div className="container faq group-faq">
+              <h3 className="group-faq__title">{t.reservation.faqTitle}</h3>
+              <div className="faq__list">
+                {t.reservation.faq.map((f) => (
+                  <details key={f.q} className="faq__item">
+                    <summary className="faq__q">{f.q}</summary>
+                    <p className="faq__a">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* ---------- EVENTS ---------- */}
@@ -588,6 +660,12 @@ export default function HomePage({ lang }: { lang: Locale }) {
                   <dd>{site.address.street}, {site.address.zip} {site.address.city}</dd>
                 </div>
               </dl>
+              {over ? (
+                <p className="weekly-hours weekly-hours--over" id="oeffnungszeiten">
+                  {t.offseason.hoursNote}
+                </p>
+              ) : (
+              <>
               <div className="weekly-hours" id="oeffnungszeiten">
                 <h3 className="special-hours__title">
                   <Clock className="timetable__icon" /> {t.visit.hours}
@@ -626,6 +704,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
                   <p className="special-hours__empty">{t.visit.special.empty}</p>
                 )}
               </div>
+              </>
+              )}
             </div>
 
             <div className="visit__card">
@@ -651,38 +731,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
                   <Pin className="btn__icon" /> {t.visit.maps}
                 </a>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- RESERVATION ---------- */}
-        <section className="section paper" id="reservation">
-          <div className="container reservation">
-            <div className="reservation__intro">
-              <p className="eyebrow">{t.reservation.eyebrow}</p>
-              <h2 className="section-title">{t.reservation.title}</h2>
-              <p className="section-lead">{t.reservation.lead}</p>
-              <ul className="reservation__occasions">
-                {t.reservation.occasions.map((o) => (
-                  <li key={o.t} className="care__card">
-                    <h3>{o.t}</h3>
-                    <p>{o.d}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="reservation__card">
-              <p className="reservation__airmail">{t.contact.airmail}</p>
-              <h3 className="reservation__how">{t.reservation.howTitle}</h3>
-              <ol className="reservation__steps">
-                {t.reservation.how.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <a href={reservationMailto(lang)} className="btn btn--red btn--block">
-                <Mail className="btn__icon" /> {t.reservation.cta}
-              </a>
-              <p className="reservation__note">{t.reservation.note}</p>
             </div>
           </div>
         </section>
@@ -732,7 +780,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
               <h2 className="section-title">{t.faq.title}</h2>
             </header>
             <div className="faq__list">
-              {t.faq.items.map((f) => (
+              {(over ? t.faq.items.slice(1) : t.faq.items).map((f) => (
                 <details key={f.q} className="faq__item">
                   <summary className="faq__q">{f.q}</summary>
                   <p className="faq__a">{f.a}</p>
@@ -837,6 +885,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
         </section>
       </main>
       <PromoPopup t={t.promo} />
+      <GroupBar href={mailto} label={over ? t.offseason.cta : t.reservation.cta} />
 
       <footer className="footer">
         <div className="airmail-bar" aria-hidden="true" />
@@ -852,14 +901,14 @@ export default function HomePage({ lang }: { lang: Locale }) {
             <p className="footer__heading">{t.footer.visit}</p>
             <p>{site.address.street}<br />{site.address.zip} {site.address.city}</p>
             <p>{t.footer.season}<br />{t.footer.daily}</p>
-            <p className="footer__hours">
+            {!over && <p className="footer__hours">
               {openingHours.map((o) => (
                 <span key={o.days.join()}>
                   {o.label[lang]}: {o.slots.map(([a, b]) => `${a}–${b}`).join(", ")}
                   <br />
                 </span>
               ))}
-            </p>
+            </p>}
           </div>
           <div className="footer__col">
             <p className="footer__heading">{t.footer.contact}</p>
