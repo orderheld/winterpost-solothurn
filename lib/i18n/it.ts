@@ -343,6 +343,10 @@ const it: Dict = {
         a: "Un vin brulé (2,5 dl) costa CHF 5, più CHF 2 di deposito per il bicchiere riutilizzabile, restituito alla riconsegna. Tutti i prezzi sono sulla carta delle bevande.",
       },
       {
+        q: "Si può pagare in contanti?",
+        a: "Sì. Alla Winter Post puoi pagare in contanti o con TWINT.",
+      },
+      {
         q: "Dove si trova la Winter Post?",
         a: "Sull’Alter Postplatz, 4500 Soletta. Con «Indicazioni» arrivi direttamente su Google Maps.",
       },

@@ -344,6 +344,10 @@ const de = {
         a: "Ein Glühwein (2,5 dl) kostet CHF 5. Dazu kommt CHF 2 Depot für den Mehrwegbecher, das du bei der Rückgabe zurückbekommst. Alle Preise findest du auf der Getränkekarte.",
       },
       {
+        q: "Kann man bar bezahlen?",
+        a: "Ja. Bei der Winter Post kannst du bar oder mit TWINT bezahlen.",
+      },
+      {
         q: "Wo finde ich die Winter Post?",
         a: "Auf dem Alten Postplatz in 4500 Solothurn. Über «Route planen» kommst du direkt zu Google Maps.",
       },

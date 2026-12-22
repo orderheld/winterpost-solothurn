@@ -117,6 +117,8 @@ function JsonLd({ lang, over }: { lang: Locale; over: boolean }) {
         },
         priceRange: "CHF 3.50–14",
         currenciesAccepted: "CHF",
+        // Zahlungsarten bestätigt von Ferhat (22.12.): TWINT und Bargeld
+        paymentAccepted: "Cash, TWINT",
         sameAs: [site.instagram],
         address: place.address,
         geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
